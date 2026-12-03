@@ -1,0 +1,2904 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Тема 2.7. Сфера виконання «Ризики» (PMBOK 8th Ed) — Менеджмент проєктів обчислювальних систем</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js" defer></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Carbon palette tokens */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Carbon style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Shared semantic & risk matrix tokens */
+      --positive: #198038;
+      --positive-bg: #defbe6;
+      --warning: #8a5b00;
+      --warning-bg: #fcf4d6;
+      --error-bg: #ffd7d9;
+      --error-ink: #a2191f;
+      --focus: #0f62fe;
+
+      --risk-low-bg: #defbe6;
+      --risk-low-ink: #0e6027;
+      --risk-med-bg: #fcf4d6;
+      --risk-med-ink: #684e00;
+      --risk-high-bg: #ffd7d9;
+      --risk-high-ink: #a2191f;
+      --risk-crit-bg: #da1e28;
+      --risk-crit-ink: #ffffff;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.3125rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1260px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography & Carbon treatments */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline strong {
+      font-weight: 600;
+    }
+
+    h1.headline {
+      font-size: var(--display-size);
+      margin-bottom: var(--space-md);
+    }
+
+    h2.headline {
+      font-size: var(--headline-size);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    h4 {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+    li + li { margin-top: var(--space-xs); }
+
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.875rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    /* Flat gray layers (Carbon #1) */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-lg);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+    }
+
+    .layer-bordered {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-lg);
+    }
+
+    /* Hairline section separation (Carbon #5) */
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .list-divided > * + * {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Header masthead */
+    .lecture-header {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-lg) var(--space-lg);
+      border-bottom: var(--rule);
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-lg);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-positive {
+      background: var(--positive-bg);
+      color: var(--risk-low-ink);
+    }
+    .tag-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .tag-error {
+      background: var(--error-bg);
+      color: var(--error-ink);
+    }
+
+    .lead-text {
+      font-size: var(--subhead-size);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Key tiles grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-tile.is-indicated {
+      border-bottom: var(--indicator);
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Sidebar Navigation */
+    .side-nav {
+      align-self: start;
+      padding-top: var(--space-sm);
+    }
+    .side-nav-box {
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+    .side-nav-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0;
+    }
+    .side-nav-list li {
+      margin: 0;
+      border-top: var(--rule);
+    }
+    .side-nav-list li:last-child {
+      border-bottom: var(--rule);
+    }
+    .side-nav-link {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+    .side-nav-link:hover {
+      background: var(--surface-container-high);
+    }
+    .side-nav-link.is-active {
+      border-left: var(--indicator);
+      background: var(--background);
+      font-weight: 600;
+    }
+    .nav-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .nav-done-mark {
+      margin-left: auto;
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      margin: var(--space-sm) 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .mobile-toc {
+      display: none;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--rule);
+    }
+    .mobile-toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .mobile-toc-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      background: var(--background);
+      border: var(--rule);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    /* Main content sections */
+    main.lecture-flow {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+    section.lecture-section {
+      scroll-margin-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule);
+    }
+    section.lecture-section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Card grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Notifications / Callout strips (Carbon) */
+    .notice {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .notice-positive { border-left-color: var(--positive); }
+    .notice-warning { border-left-color: var(--warning); }
+    .notice-error { border-left-color: var(--error); }
+    .notice-icon {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .notice-positive .notice-icon { color: var(--positive); }
+    .notice-warning .notice-icon { color: var(--warning); }
+    .notice-error .notice-icon { color: var(--error); }
+
+    /* Buttons (Carbon: square, 40-48px, left-aligned label) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+    button {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      border-radius: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid transparent;
+      padding-right: var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-done {
+      background: var(--positive);
+      color: var(--on-primary);
+      border: 1px solid var(--positive);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Inputs & Form Controls (Carbon) */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+    }
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: none;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    .table-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+    }
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .form-row-aligned {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Tables (Carbon: zebra gray 10, mono uppercase headers, no vertical borders) */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: var(--space-lg);
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead tr {
+      background: var(--surface-container-high);
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tabs (Carbon: baseline rule + 2px blue indicator bar) */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-lg);
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      justify-content: flex-start;
+    }
+    .tab-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Interactive 1: Reserve Simulator Bar */
+    .budget-bar {
+      display: flex;
+      width: 100%;
+      height: 36px;
+      background: var(--surface-container-high);
+      margin: var(--space-md) 0;
+      overflow: hidden;
+    }
+    .budget-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: width var(--dur-short) var(--ease-out);
+      border-right: 1px solid var(--background);
+    }
+    .seg-wp { background: var(--data-1); }
+    .seg-cont { background: var(--data-3); }
+    .seg-mgmt { background: var(--data-2); }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Interactive 2: ITTO 3-Column Panel */
+    .itto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .itto-col {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+    .itto-col h4 {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Interactive 4: SVG Domain Interaction Map */
+    .domain-map-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .svg-stage {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .domain-node-btn {
+      width: 100%;
+      justify-content: space-between;
+      background: var(--background);
+      border: var(--rule);
+      border-left: 2px solid transparent;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .domain-node-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .domain-node-btn.is-active {
+      border-left: var(--indicator);
+      background: var(--primary-container);
+      font-weight: 600;
+    }
+    .domain-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
+    /* Interactive 5: P x I Matrix */
+    .pxi-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .pxi-grid {
+      display: grid;
+      grid-template-columns: 44px repeat(5, minmax(0, 1fr));
+      gap: 2px;
+      background: var(--background);
+      padding: var(--space-sm);
+      border: var(--rule);
+    }
+    .pxi-axis-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs);
+      text-align: center;
+    }
+    .pxi-cell {
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 2px;
+      text-align: center;
+    }
+    .pxi-low { background: var(--risk-low-bg); color: var(--risk-low-ink); }
+    .pxi-med { background: var(--risk-med-bg); color: var(--risk-med-ink); }
+    .pxi-high { background: var(--risk-high-bg); color: var(--risk-high-ink); }
+    .pxi-crit { background: var(--risk-crit-bg); color: var(--risk-crit-ink); font-weight: 600; }
+    .pxi-count {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Quiz cards */
+    .quiz-item {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin: var(--space-md) 0;
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      background: var(--background);
+      border: var(--rule);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      line-height: 1.4;
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt-btn.is-correct {
+      border-left: 3px solid var(--positive);
+      background: var(--positive-bg);
+      color: var(--risk-low-ink);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-wrong {
+      border-left: 3px solid var(--error);
+      background: var(--error-bg);
+      color: var(--error-ink);
+    }
+    .quiz-feedback {
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+
+    /* Footer */
+    .lecture-footer {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl) var(--space-lg);
+      border-top: var(--rule);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .domain-map-wrap,
+      .pxi-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      aside {
+        display: none;
+      }
+      .mobile-toc {
+        display: block;
+      }
+      .lecture-header {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="lecture-header">
+    <div class="meta-strip">
+      <span class="tag">Спеціальність 123 · Комп'ютерна інженерія</span>
+      <span class="label">Дисципліна: Менеджмент проєктів обчислювальних систем · 3 курс · 1 пара (90 хв)</span>
+    </div>
+
+    <h1 class="headline">Тема 2.7. Сфера виконання <strong>«Ризики»</strong> за PMBOK® Guide 8th Edition</h1>
+    <p class="lead-text">
+      Системний курс з управління невизначеністю, побудови стійкості інженерних проєктів та адаптації процесів ризик-менеджменту для систем на базі FPGA/ASIC, вбудованих контролерів, IoT і критичних стандартів ISO 26262 та DO-254.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi-tile is-indicated">
+        <span class="label">Обсяг заняття</span>
+        <span class="key-value">90 хв</span>
+        <span class="kpi-sub">5 лекційних питань + кейс</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Процеси сфери «Ризики»</span>
+        <span class="key-value">6</span>
+        <span class="kpi-sub">PMBOK® Guide 8th Ed (2.7)</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Опановано розділів</span>
+        <span class="key-value" id="kpi-progress-count">0 / 5</span>
+        <span class="kpi-sub" id="kpi-progress-label">Почніть вивчення з питання 01</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Самоперевірка знань</span>
+        <span class="key-value" id="kpi-quiz-score">0 / 5</span>
+        <span class="kpi-sub">Контрольні тестові завдання</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-toc" aria-label="Швидка навігація">
+    <span class="label">Перехід до питань лекції</span>
+    <div class="mobile-toc-links">
+      <a href="#sec-1">01. Концепції</a>
+      <a href="#sec-2">02. Процеси ITTO</a>
+      <a href="#sec-3">03. Адаптація</a>
+      <a href="#sec-4">04. Взаємодія</a>
+      <a href="#sec-5">05. Метрики і кейс</a>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+    <aside class="side-nav" aria-label="Зміст лекції">
+      <div class="side-nav-box">
+        <span class="label">План лекції (90 хв)</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="sidebar-progress-bar"></div>
+        </div>
+        <span class="kpi-sub" id="sidebar-progress-text">Виконано 0% матеріалу</span>
+
+        <ul class="side-nav-list">
+          <li>
+            <a href="#sec-1" class="side-nav-link is-active" data-nav="sec-1">
+              <span class="nav-num">01</span>
+              <span>Ключові концепції та резерви (20 хв)</span>
+              <span class="nav-done-mark" id="mark-sec-1"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-2" class="side-nav-link" data-nav="sec-2">
+              <span class="nav-num">02</span>
+              <span>Процеси управління та ITTO (20 хв)</span>
+              <span class="nav-done-mark" id="mark-sec-2"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-3" class="side-nav-link" data-nav="sec-3">
+              <span class="nav-num">03</span>
+              <span>Адаптація / Tailoring (15 хв)</span>
+              <span class="nav-done-mark" id="mark-sec-3"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-4" class="side-nav-link" data-nav="sec-4">
+              <span class="nav-num">04</span>
+              <span>Взаємодія з іншими доменами (15 хв)</span>
+              <span class="nav-done-mark" id="mark-sec-4"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-5" class="side-nav-link" data-nav="sec-5">
+              <span class="nav-num">05</span>
+              <span>Метрики, тест і кейс (20 хв)</span>
+              <span class="nav-done-mark" id="mark-sec-5"></span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="btn-reset-all" onclick="handleResetAll(this)">
+            <span>Скинути прогрес</span>
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="kpi-sub" id="reset-status-msg" style="margin-top: var(--space-xs); margin-bottom: 0;"></p>
+      </div>
+    </aside>
+
+    <main class="lecture-flow">
+
+      <!-- =============================================================== -->
+      <!-- SECTION 1                                                       -->
+      <!-- =============================================================== -->
+      <section id="sec-1" class="lecture-section">
+        <div class="section-head">
+          <div>
+            <span class="label">Питання 01 · Таймінг: 00–20 хв</span>
+            <h2 class="headline"><strong>Ключові концепції</strong> сфери виконання «Ризики»</h2>
+          </div>
+          <span class="tag">Project Resilience · Appetite · Reserves</span>
+        </div>
+
+        <p>
+          У <strong>PMBOK® Guide 8th Edition</strong> сфера виконання «Ризики» (<em>Risk Performance Domain</em>) розглядається як комплексний механізм формування <strong>стійкості проєкту (Project Resilience)</strong>. На відміну від пасивної фіксації проблем, сучасний стандарт вимагає від інженерної команди проактивно передбачати, готуватися, реагувати та швидко відновлюватися після збоїв в умовах технологічної й ринкової невизначеності.
+        </p>
+
+        <div class="notice">
+          <i data-lucide="shield-alert" class="notice-icon" width="20" height="20" aria-hidden="true"></i>
+          <div>
+            <h4>Базове визначення за стандартом</h4>
+            <p style="margin-bottom: 0;">
+              <strong>Ризик</strong> — це невизначена подія або умова, яка у разі настання справляє <em>позитивний або негативний вплив</em> на одну чи кілька цілей портфеля, програми або проєкту. Якщо подія вже настала — це не ризик, а <strong>проблема (Issue)</strong>, що фіксується у журналі проблем.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <article class="layer">
+            <span class="label">01 · Двосторонність ризику</span>
+            <h3>Загрози (Threats) та Можливості (Opportunities)</h3>
+            <p>
+              <strong>Загроза</strong> — ризик із негативним ефектом (наприклад, порушення часових обмежень <em>Setup/Hold Timing Closure</em> у FPGA через перевантаження логіки або зрив постачання мікроконтролерів STM32).
+            </p>
+            <p style="margin-bottom: 0;">
+              <strong>Можливість</strong> — ризик із позитивним ефектом (наприклад, перехід на нову ревізію трансивера Ethernet PHY, що здешевлює плату на 14%, або ліцензування готового верифікованого IP-ядра PCIe замість розробки з нуля).
+            </p>
+          </article>
+
+          <article class="layer">
+            <span class="label">02 · Рівні деталізації</span>
+            <h3>Індивідуальний та Загальний ризик проєкту</h3>
+            <p>
+              <strong>Індивідуальний ризик</strong> стосується окремого завдання чи компонента (наприклад, перегрів DC-DC перетворювача на платі за температури середовища +85 °C).
+            </p>
+            <p style="margin-bottom: 0;">
+              <strong>Загальний ризик проєкту (Overall Project Risk)</strong> — це інтегральний вплив усієї невизначеності на проєкт як ціле. Наприклад, виведення на ринок нового ASIC-чипа 7 нм в умовах дефіциту потужностей фабів та зміни стандарту інтерфейсу.
+            </p>
+          </article>
+
+          <article class="layer">
+            <span class="label">03 · Природа невизначеності</span>
+            <h3>Неоднозначність, Невизначеність та Стійкість</h3>
+            <p>
+              <strong>Неоднозначність (Ambiguity)</strong> виникає через брак ясності (нечіткі вимоги до затримок у протоколі CAN-FD). <strong>Невизначеність (Uncertainty)</strong> описує стохастичні чинники поза поточним досвідом (відсоток виходу придатних кристалів <em>silicon yield</em>).
+            </p>
+            <p style="margin-bottom: 0;">
+              <strong>Стійкість (Resilience)</strong> — здатність поглинути удар «чорних лебедів» (<em>unknown-unknowns</em>) через модульну архітектуру, мультисорсинг компонентів і фінансові резерви.
+            </p>
+          </article>
+
+          <article class="layer">
+            <span class="label">04 · Кількісні орієнтири</span>
+            <h3>Ризик-апетит, Поріг та Підданість ризику</h3>
+            <p>
+              <strong>Ризик-апетит</strong> — рівень невизначеності, прийнятний в очікуванні вигоди. <strong>Ризик-поріг (Threshold)</strong> — конкретна межа відхилення: допуск бюджету ±5% означає нижчий апетит, ніж ±15%.
+            </p>
+            <p style="margin-bottom: 0;">
+              Для апаратури авіоніки (<strong>DO-254</strong>) або гальмівних систем (<strong>ISO 26262 ASIL-D</strong>) поріг критичних відмов безпеки наближений до нуля, тоді як експериментальний IoT-стартап припускає високий технологічний ризик.
+            </p>
+          </article>
+        </div>
+
+        <h3>Резервування: Contingency Reserve vs Management Reserve</h3>
+        <p>
+          Для фінансової та часової стійкості проєкту PMBOK® Guide 8th Edition розмежовує два типи резервів залежно від природи невизначеності (<em>known-unknowns</em> vs <em>unknown-unknowns</em>) та рівня повноважень щодо їх використання.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Критерій порівняння</th>
+                <th>Contingency Reserve (Резерв на непередбачені обставини)</th>
+                <th>Management Reserve (Управлінський резерв)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Тип ризиків</strong></td>
+                <td><strong>Known-unknowns</strong> — ідентифіковані ризики в реєстрі, для яких розроблені активні або умовні стратегії реагування.</td>
+                <td><strong>Unknown-unknowns</strong> — непередбачувані роботи в межах змісту проєкту («чорні лебеді», раптові збої в ланцюгу постачання).</td>
+              </tr>
+              <tr>
+                <td><strong>Місце у Cost Baseline</strong></td>
+                <td>Зазвичай входить до <strong>Cost Baseline</strong> (сценарій А за Fig. 2-25), хоча деякі організації тримають його поза базовим планом (сценарій Б).</td>
+                <td>Завжди знаходиться <strong>поза Cost Baseline</strong>, але входить до загального бюджету проєкту (<em>Project Budget</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Повноваження вивільнення</strong></td>
+                <td><strong>Керівник проєкту (PM)</strong> — може використовувати оперативно при настанні ідентифікованого тригера ризику.</td>
+                <td><strong>Вище керівництво / Спонсор</strong> — вивільняється через формальний запит на зміну (Change Request) до базового плану.</td>
+              </tr>
+              <tr>
+                <td><strong>Інженерний приклад</strong></td>
+                <td>Закладені $24 000 та 2 тижні на повторну ітерацію плати (PCB Rev B) через ризик електромагнітних завад (EMI) на шині LVDS.</td>
+                <td>$60 000 резерву керівництва на екстрене перепроєктування підсистеми живлення через раптове банкрутство єдиного постачальника PMIC.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive 1: Budget & Reserve Simulator -->
+        <div class="layer" id="reserve-simulator">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <span class="label">Інтерактивний практикум 1.1</span>
+              <h3 style="margin-bottom: 0;">Калькулятор структури бюджету та резервів (Figure 2-25 PMBOK 8th Ed)</h3>
+            </div>
+            <div class="btn-row" style="margin-top: 0;">
+              <button type="button" class="btn-secondary" onclick="applyBudgetPreset('iot')">Прототип IoT</button>
+              <button type="button" class="btn-secondary" onclick="applyBudgetPreset('fpga')">FPGA ЦОС-модуль</button>
+              <button type="button" class="btn-secondary" onclick="applyBudgetPreset('asic')">ASIC / ISO 26262</button>
+            </div>
+          </div>
+
+          <p class="kpi-sub" style="margin-bottom: var(--space-md);">
+            Налаштуйте вартість пакетів робіт і рівні резервів, щоб простежити формування <strong>Cost Baseline</strong> та <strong>Project Budget</strong> відповідно до політики обліку резервів.
+          </p>
+
+          <div class="form-row-aligned">
+            <div class="field-group">
+              <label class="field-label" for="wp-cost-num">Оцінка робочих пакетів (WP, тис. $)</label>
+              <input type="range" id="wp-cost-slider" min="50" max="1000" step="10" value="300" oninput="syncWpFromSlider(this.value)">
+              <input type="number" id="wp-cost-num" min="50" max="1000" step="10" value="300" oninput="syncWpFromNumber(this.value)">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="cont-pct-num">Contingency Reserve (% від WP)</label>
+              <input type="range" id="cont-pct-slider" min="2" max="35" step="1" value="15" oninput="syncContFromSlider(this.value)">
+              <input type="number" id="cont-pct-num" min="2" max="35" step="1" value="15" oninput="syncContFromNumber(this.value)">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="mgmt-pct-num">Management Reserve (% від бази)</label>
+              <input type="range" id="mgmt-pct-slider" min="2" max="25" step="1" value="10" oninput="syncMgmtFromSlider(this.value)">
+              <input type="number" id="mgmt-pct-num" min="2" max="25" step="1" value="10" oninput="syncMgmtFromNumber(this.value)">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="baseline-policy">Політика обліку Contingency</label>
+              <select id="baseline-policy" onchange="updateBudgetSim()">
+                <option value="inside">Включено до Cost Baseline (Стандарт)</option>
+                <option value="outside">Поза Cost Baseline (Окремий пул)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="budget-bar" aria-label="Візуалізація структури бюджету проєкту">
+            <div class="budget-seg seg-wp" id="bar-wp" style="width: 75%;">WP</div>
+            <div class="budget-seg seg-cont" id="bar-cont" style="width: 15%;">CR</div>
+            <div class="budget-seg seg-mgmt" id="bar-mgmt" style="width: 10%;">MR</div>
+          </div>
+
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch" style="background: var(--data-1);"></span> Work Packages (Робочі пакети)</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--data-3);"></span> Contingency Reserve (PM: known-unknowns)</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--data-2);"></span> Management Reserve (Спонсор: unknown-unknowns)</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="layer">
+              <span class="label">Cost Baseline (Базовий план вартості)</span>
+              <span class="key-value" id="out-baseline">$345k</span>
+              <span class="kpi-sub" id="out-baseline-note">Включає WP + Contingency Reserve</span>
+            </div>
+            <div class="layer">
+              <span class="label">Загальний бюджет (Project Budget)</span>
+              <span class="key-value" id="out-total-budget">$380k</span>
+              <span class="kpi-sub" id="out-total-note">Базовий план + Management Reserve</span>
+            </div>
+            <div class="layer">
+              <span class="label">Пул повноважень PM vs Спонсор</span>
+              <span class="key-value" id="out-authority">$45k / $35k</span>
+              <span class="kpi-sub">Оперативний резерв PM / Резерв керівництва</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="btn-complete-sec-1" onclick="toggleSectionComplete('sec-1')">
+            <span>Позначити питання 01 як опрацьоване</span>
+            <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 2                                                       -->
+      <!-- =============================================================== -->
+      <section id="sec-2" class="lecture-section">
+        <div class="section-head">
+          <div>
+            <span class="label">Питання 02 · Таймінг: 20–40 хв</span>
+            <h2 class="headline"><strong>Процеси управління ризиками</strong> та їх ITTO</h2>
+          </div>
+          <span class="tag">Inputs · Tools & Techniques · Outputs</span>
+        </div>
+
+        <p>
+          У <strong>PMBOK® Guide 8th Edition</strong> процесний ландшафт сфери «Ризики» складається з <strong>шести взаємопов'язаних процесів</strong>, розподілених між групами планування, виконання та моніторингу й контролю. Принципова відмінність 8-го видання: якісний (<em>Qualitative</em>) та кількісний (<em>Quantitative</em>) аналіз об'єднано в єдиний ітеративний процес <strong>Perform Risk Analysis</strong>, а до методів ідентифікації ризиків офіційно інтегровано <strong>штучний інтелект (Artificial Intelligence)</strong>.
+        </p>
+
+        <!-- Interactive 2: ITTO Process Explorer -->
+        <div class="layer" id="itto-explorer">
+          <span class="label">Інтерактивний інспектор 2.1 · Схема ITTO за PMBOK 8th Edition</span>
+          <h3 style="margin-bottom: var(--space-sm);">Оберіть процес для деталізації входів, інструментів і виходів</h3>
+
+          <div class="tab-bar" role="tablist" aria-label="Процеси управління ризиками">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-proc="plan" onclick="selectProcess('plan')">1. Plan Risk Management</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-proc="identify" onclick="selectProcess('identify')">2. Identify Risks</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-proc="analyze" onclick="selectProcess('analyze')">3. Perform Risk Analysis</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-proc="respond" onclick="selectProcess('respond')">4. Plan Risk Responses</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-proc="implement" onclick="selectProcess('implement')">5. Implement Risk Responses</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-proc="monitor" onclick="selectProcess('monitor')">6. Monitor Risks</button>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <h4 id="proc-title" style="margin-bottom: 2px;">Plan Risk Management (Планування управління ризиками)</h4>
+              <p class="kpi-sub" id="proc-desc" style="margin-bottom: 0;">Визначає правила, ролі, шкали ймовірності/впливу та порогові значення ризиків на старті проєкту.</p>
+            </div>
+            <span class="tag" id="proc-group-tag">Група: Planning</span>
+          </div>
+
+          <div class="itto-grid">
+            <div class="itto-col">
+              <h4>Inputs (Входи)</h4>
+              <ul id="proc-inputs" style="margin-bottom: 0; font-size: 0.9375rem;"></ul>
+            </div>
+            <div class="itto-col">
+              <h4>Tools & Techniques (Інструменти)</h4>
+              <ul id="proc-tools" style="margin-bottom: 0; font-size: 0.9375rem;"></ul>
+            </div>
+            <div class="itto-col">
+              <h4>Outputs (Виходи)</h4>
+              <ul id="proc-outputs" style="margin-bottom: 0; font-size: 0.9375rem;"></ul>
+            </div>
+          </div>
+
+          <div class="notice notice-positive" style="margin-top: var(--space-md); margin-bottom: 0;">
+            <i data-lucide="cpu" class="notice-icon" width="20" height="20" aria-hidden="true"></i>
+            <div>
+              <h4>Інженерний контекст (Комп'ютерні системи)</h4>
+              <p id="proc-eng-example" style="margin-bottom: 0; font-size: 0.9375rem;"></p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: var(--space-xl);">Якісний vs Кількісний аналіз у процесі Perform Risk Analysis</h3>
+        <p>
+          У межах процесу <strong>Perform Risk Analysis</strong> команда спочатку виконує <strong>якісний аналіз</strong> (для всіх проєктів) — ранжування ризиків за ймовірністю, впливом, терміновістю та керованістю на основі матриці \(P \times I\) і структури джерел ризиків (RBS). Для складних або високовартісних проєктів додатково проводиться <strong>кількісний аналіз</strong> — моделювання сукупного ефекту ризиків на загальний бюджет і розклад за допомогою методу Монте-Карло (S-криві), діаграм торнадо (аналіз чутливості) та дерев рішень (EMV).
+        </p>
+
+        <h3>Систематика стратегій реагування на ризики (Plan Risk Responses)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Тип ризику</th>
+                <th>Стратегія</th>
+                <th>Суть дії</th>
+                <th>Приклад в інженерії обчислювальних систем</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tag tag-error">Загроза</span></td>
+                <td><strong>Уникнення (Avoid)</strong></td>
+                <td>Усунення причини загрози або зміна плану проєкту для захисту цілей.</td>
+                <td>Відмова від пропрієтарного вузькосмугового радіочипа з ризиком EOL (End-of-Life) на користь відкритого стандарту BLE/Thread від двох незалежних вендорів.</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-error">Загроза</span></td>
+                <td><strong>Передача (Transfer)</strong></td>
+                <td>Перекладання фінансової відповідальності за вплив загрози на третю сторону.</td>
+                <td>Укладання фіксованого контракту з випробувальною лабораторією на сертифікацію EMC/ESD, де повторне тестування при затримці в межах SLA покриває підрядник.</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-error">Загроза</span></td>
+                <td><strong>Пом'якшення (Mitigate)</strong></td>
+                <td>Зниження ймовірності настання та/або сили впливу загрози до прийнятного порогу.</td>
+                <td>Запровадження апаратного прототипування на FPGA (HIL-стенд) за 4 місяці до ASIC tape-out для раннього виявлення логічних помилок.</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-neutral">Загроза / Можл.</span></td>
+                <td><strong>Прийняття (Accept)</strong></td>
+                <td>Визнання ризику без зміни базового плану (активно — з резервом, пасивно — документування).</td>
+                <td>Прийняття несуттєвої затримки доставки декоративного корпусу шляхом закладення 5-денного буфера (активне прийняття).</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-neutral">Загроза / Можл.</span></td>
+                <td><strong>Ескалація (Escalate)</strong></td>
+                <td>Передача ризику на рівень програми/портфеля, якщо він виходить за межі повноважень PM.</td>
+                <td>Ескалація дефіциту квот на 5-нм виробничій лінії TSMC на рівень віцепрезидента з операцій та портфельного офісу.</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-positive">Можливість</span></td>
+                <td><strong>Використання (Exploit)</strong></td>
+                <td>Гарантування настання позитивної події (підвищення ймовірності до 100%).</td>
+                <td>Призначення провідного архітектора RTL на інтеграцію нового прискорювача NPU для досягнення переваги в 3× продуктивності перед конкурентами.</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-positive">Можливість</span></td>
+                <td><strong>Посилення (Enhance)</strong></td>
+                <td>Збільшення ймовірності та/або позитивного ефекту можливості.</td>
+                <td>Розширення команди тестування автоматизованими скриптами CI/CD для FPGA bitstreams, щоб випустити реліз на 3 тижні раніше графіка.</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-positive">Можливість</span></td>
+                <td><strong>Розподіл (Share)</strong></td>
+                <td>Передача права власності партнеру, який найкраще здатен реалізувати вигоду.</td>
+                <td>Спільна розробка BSP-драйвера Linux із постачальником SoC на умовах спільного доступу до клієнтської бази.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="btn-complete-sec-2" onclick="toggleSectionComplete('sec-2')">
+            <span>Позначити питання 02 як опрацьоване</span>
+            <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 3                                                       -->
+      <!-- =============================================================== -->
+      <section id="sec-3" class="lecture-section">
+        <div class="section-head">
+          <div>
+            <span class="label">Питання 03 · Таймінг: 40–55 хв</span>
+            <h2 class="headline">Міркування щодо <strong>адаптації (Tailoring)</strong></h2>
+          </div>
+          <span class="tag">Predictive · Agile · Hybrid (Levels 1–3)</span>
+        </div>
+
+        <p>
+          За <strong>PMBOK® Guide 8th Edition</strong> (розділи 2.7.3 та 4.3), не можна механічно застосовувати однаковий набір формальних процедур до всіх проєктів. <strong>Адаптація (Tailoring)</strong> — це свідомий підбір процесів, артефактів та частоти контролю ризиків з урахуванням шести факторів: регуляторного середовища, ризик-апетиту організації, цілісного впливу на інші домени, стратегічної важливості, моделі життєвого циклу та гнучкості перегляду реагувань.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Параметр</th>
+                <th>Предиктивний (Predictive)</th>
+                <th>Адаптивний (Adaptive / Agile)</th>
+                <th>Гібридний (Hybrid — Levels 1–3)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Типові обчислювальні проєкти</strong></td>
+                <td>ASIC tape-out, авіоніка (DO-254), автоелектроніка (ISO 26262 ASIL-C/D).</td>
+                <td>IoT-прошивки (OTA), хмарні телеметричні платформи, драйвери ОС, UI-панелі.</td>
+                <td>Смарт-пристрої та промислові контролери: плата/корпус предиктивно, BSP і ПЗ — адаптивно.</td>
+              </tr>
+              <tr>
+                <td><strong>Частота аналізу ризиків</strong></td>
+                <td>На етапі планування та перед великими контрольними точками (Stage Gates / CDR / Freeze).</td>
+                <td>Постійно: щоденні стендапи (перешкоди), планування спринтів, ретроспективи, демо-релізи.</td>
+                <td>На рівні системи — через етапні віхи (milestones); на рівні ПЗ-команд — у межах ітерацій.</td>
+              </tr>
+              <tr>
+                <td><strong>Ключові артефакти</strong></td>
+                <td>Формальний Risk Register, RBS, FMEA/FTA, кількісний звіт Монте-Карло, формальний Change Control.</td>
+                <td>Risk-adjusted Backlog (пріоритезований з урахуванням ризику), Impediment List, Spike-завдання.</td>
+                <td>Головний реєстр ризиків проєкту + динамічні дошки перешкод на рівні підсистем.</td>
+              </tr>
+              <tr>
+                <td><strong>Роль резервів</strong></td>
+                <td>Явно виділені Contingency та Management Reserves у базовому плані й бюджеті.</td>
+                <td>Гнучкий обсяг беклогу (MoSCoW) та короткі ітерації обмежують втрати при змінах.</td>
+                <td>Фіксовані фінансові/компонентні резерви для hardware + гнучкий скоуп-буфер для software.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive 3: Tailoring Configurator -->
+        <div class="layer" id="tailoring-tool">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <span class="label">Інтерактивний конфігуратор 3.1</span>
+              <h3 style="margin-bottom: 0;">Підбір моделі Tailoring під параметри інженерного проєкту</h3>
+            </div>
+            <div class="btn-row" style="margin-top: 0;">
+              <button type="button" class="btn-secondary" onclick="applyTailoringPreset('asic')">ASIC 7nm Tape-out</button>
+              <button type="button" class="btn-secondary" onclick="applyTailoringPreset('iso')">Авторадар ISO 26262</button>
+              <button type="button" class="btn-secondary" onclick="applyTailoringPreset('iot')">IoT-шлюз FPGA+Linux</button>
+            </div>
+          </div>
+
+          <div class="form-row-aligned" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="tailor-safety">Регуляторні вимоги та безпека</label>
+              <select id="tailor-safety" onchange="updateTailoring()">
+                <option value="low">Комерційна (CE/FCC базова)</option>
+                <option value="med">Промислова (IEC 61508 / висока надійність)</option>
+                <option value="high">Критична (ISO 26262 / DO-254)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="tailor-stability">Стабільність вимог до системи</label>
+              <select id="tailor-stability" onchange="updateTailoring()">
+                <option value="high">Висока (специфікація зафіксована)</option>
+                <option value="med">Помірна (апаратна база стабільна, ПЗ змінюється)</option>
+                <option value="low">Низька (часті зміни протоколів та UX)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="tailor-cost">Вартість помилки після випуску</label>
+              <select id="tailor-cost" onchange="updateTailoring()">
+                <option value="low">Низька (Оновлення по повітрю / OTA)</option>
+                <option value="med">Середня (Відкликання плати / ревізія PCB)</option>
+                <option value="high">Критична (Re-spin фотошаблонів ASIC &gt; $5M)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="tailor-supply">Ризик постачання мікроелектроніки</label>
+              <select id="tailor-supply" onchange="updateTailoring()">
+                <option value="low">Стандартний (доступні аналоги на складі)</option>
+                <option value="high">Високий (довгі lead-times 26–52 тижні)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="layer" style="margin-top: var(--space-md);">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <span class="tag" id="tailor-badge">Рекомендований підхід</span>
+              <h4 id="tailor-result-title" style="margin: 0;">Гібридний підхід (Hybrid Level 2)</h4>
+            </div>
+            <p id="tailor-result-desc" style="margin-bottom: var(--space-sm);"></p>
+            <ul id="tailor-practices" style="margin-bottom: 0; font-size: 0.9375rem;"></ul>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="btn-complete-sec-3" onclick="toggleSectionComplete('sec-3')">
+            <span>Позначити питання 03 як опрацьоване</span>
+            <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 4                                                       -->
+      <!-- =============================================================== -->
+      <section id="sec-4" class="lecture-section">
+        <div class="section-head">
+          <div>
+            <span class="label">Питання 04 · Таймінг: 55–70 хв</span>
+            <h2 class="headline">Взаємодія сфери «Ризики» з <strong>іншими сферами виконання</strong></h2>
+          </div>
+          <span class="tag">Integrated System · 7 Performance Domains</span>
+        </div>
+
+        <p>
+          У <strong>PMBOK® Guide 8th Edition</strong> усі сім сфер виконання функціонують як єдина взаємозалежна система. Жоден технічний ризик не залишається ізольованим: затримка верифікації RTL миттєво впливає на розклад, вимагає залучення додаткових ресурсів, витрачає фінансовий резерв і змінює очікування замовника.
+        </p>
+
+        <!-- Interactive 4: Domain Interaction Explorer -->
+        <div class="domain-map-wrap">
+          <div class="svg-stage">
+            <span class="label" style="margin-bottom: var(--space-xs);">Системна діаграма зв'язків · Оберіть домен</span>
+            <svg viewBox="0 0 460 320" width="100%" role="img" aria-label="Схема взаємодії сфери виконання Ризики з іншими шістьма доменами PMBOK 8th Edition">
+              <!-- Connections from center (230, 160) to 6 nodes -->
+              <line id="edge-governance" x1="230" y1="160" x2="230" y2="42" stroke="var(--primary)" stroke-width="2.5" />
+              <line id="edge-scope" x1="230" y1="160" x2="385" y2="95" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <line id="edge-schedule" x1="230" y1="160" x2="385" y2="225" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <line id="edge-finance" x1="230" y1="160" x2="230" y2="278" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <line id="edge-resources" x1="230" y1="160" x2="75" y2="225" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <line id="edge-stakeholders" x1="230" y1="160" x2="75" y2="95" stroke="var(--outline-variant)" stroke-width="1.5" />
+
+              <!-- Center Hub: Risk -->
+              <rect x="164" y="132" width="132" height="56" fill="var(--primary)" />
+              <text x="230" y="156" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">2.7 ДОМЕН</text>
+              <text x="230" y="174" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">РИЗИКИ</text>
+
+              <!-- Outer Nodes -->
+              <g style="cursor: pointer;" onclick="selectDomain('governance')">
+                <rect id="node-governance" x="165" y="16" width="130" height="40" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+                <text x="230" y="40" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">2.1 Врядування</text>
+              </g>
+
+              <g style="cursor: pointer;" onclick="selectDomain('scope')">
+                <rect id="node-scope" x="320" y="75" width="130" height="40" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" />
+                <text x="385" y="99" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">2.2 Зміст і якість</text>
+              </g>
+
+              <g style="cursor: pointer;" onclick="selectDomain('schedule')">
+                <rect id="node-schedule" x="320" y="205" width="130" height="40" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" />
+                <text x="385" y="229" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">2.3 Розклад</text>
+              </g>
+
+              <g style="cursor: pointer;" onclick="selectDomain('finance')">
+                <rect id="node-finance" x="165" y="264" width="130" height="40" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" />
+                <text x="230" y="288" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">2.4 Фінанси</text>
+              </g>
+
+              <g style="cursor: pointer;" onclick="selectDomain('resources')">
+                <rect id="node-resources" x="10" y="205" width="130" height="40" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" />
+                <text x="75" y="229" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">2.6 Ресурси</text>
+              </g>
+
+              <g style="cursor: pointer;" onclick="selectDomain('stakeholders')">
+                <rect id="node-stakeholders" x="10" y="75" width="130" height="40" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" />
+                <text x="75" y="99" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">2.5 Стейкхолдери</text>
+              </g>
+            </svg>
+
+            <div class="domain-btn-grid" role="group" aria-label="Кнопки вибору пов'язаного домену">
+              <button type="button" class="domain-node-btn is-active" data-dom="governance" onclick="selectDomain('governance')"><span>2.1 Врядування</span><span class="label">2.7 ↔ 2.1</span></button>
+              <button type="button" class="domain-node-btn" data-dom="scope" onclick="selectDomain('scope')"><span>2.2 Зміст і якість</span><span class="label">2.7 ↔ 2.2</span></button>
+              <button type="button" class="domain-node-btn" data-dom="schedule" onclick="selectDomain('schedule')"><span>2.3 Розклад</span><span class="label">2.7 ↔ 2.3</span></button>
+              <button type="button" class="domain-node-btn" data-dom="finance" onclick="selectDomain('finance')"><span>2.4 Фінанси</span><span class="label">2.7 ↔ 2.4</span></button>
+              <button type="button" class="domain-node-btn" data-dom="stakeholders" onclick="selectDomain('stakeholders')"><span>2.5 Стейкхолдери</span><span class="label">2.7 ↔ 2.5</span></button>
+              <button type="button" class="domain-node-btn" data-dom="resources" onclick="selectDomain('resources')"><span>2.6 Ресурси</span><span class="label">2.7 ↔ 2.6</span></button>
+            </div>
+          </div>
+
+          <div class="layer" id="domain-detail-panel">
+            <span class="label" id="dom-code">Взаємодія 2.7 ↔ 2.1</span>
+            <h3 id="dom-title" style="margin-top: var(--space-xs);">Ризики ↔ Врядування (Governance)</h3>
+
+            <div class="list-divided">
+              <div>
+                <h4>Що сфера «Ризики» передає домену</h4>
+                <p id="dom-from-risk" style="margin-bottom: 0; font-size: 0.9375rem;"></p>
+              </div>
+              <div>
+                <h4>Що домен передає сфері «Ризики»</h4>
+                <p id="dom-to-risk" style="margin-bottom: 0; font-size: 0.9375rem;"></p>
+              </div>
+              <div class="layer" style="margin-top: var(--space-md);">
+                <span class="label">Інженерний кейс взаємодії</span>
+                <p id="dom-eng-case" style="margin-top: var(--space-xs); margin-bottom: 0; font-size: 0.9375rem;"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="btn-complete-sec-4" onclick="toggleSectionComplete('sec-4')">
+            <span>Позначити питання 04 як опрацьоване</span>
+            <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 5                                                       -->
+      <!-- =============================================================== -->
+      <section id="sec-5" class="lecture-section">
+        <div class="section-head">
+          <div>
+            <span class="label">Питання 05 · Таймінг: 70–90 хв</span>
+            <h2 class="headline"><strong>Перевірка результатів</strong>, метрики оцінювання та інженерний кейс</h2>
+          </div>
+          <span class="tag">Check Results · PxI · REI / RCR / RER</span>
+        </div>
+
+        <h3>5.1. Очікувані результати сфери «Ризики» (Check Results — Table 2-12 PMBOK 8th Ed)</h3>
+        <p>
+          Дотримання процесів не є самоціллю; за стандартом PMBOK® Guide 8th Edition успіх сфери «Ризики» перевіряється за конкретними спостережуваними результатами проєкту:
+        </p>
+        <div class="card-grid">
+          <div class="layer">
+            <span class="label">Результат 01</span>
+            <h4>Безперервна переоцінка невизначеності</h4>
+            <p style="margin-bottom: 0; font-size: 0.9375rem;">Команда систематично ідентифікує та переглядає як загрози, так і можливості впродовж усього життєвого циклу.</p>
+          </div>
+          <div class="layer">
+            <span class="label">Результат 02</span>
+            <h4>Контрольоване витрачання резервів</h4>
+            <p style="margin-bottom: 0; font-size: 0.9375rem;">Проактивні плани реагування запобігають переходу загроз у дорогі проблеми й зберігають Contingency Reserve.</p>
+          </div>
+          <div class="layer">
+            <span class="label">Результат 03</span>
+            <h4>Досягнення технічних порогів (TPM)</h4>
+            <p style="margin-bottom: 0; font-size: 0.9375rem;">Параметри продуктивності, енергоспоживання, безпеки та таймінгів залишаються в межах допустимих порогових значень.</p>
+          </div>
+        </div>
+
+        <h3>5.2. Математичні індикатори та матриця ймовірності й впливу (\(P \times I\))</h3>
+        <p>
+          Для кількісного моніторингу ризик-профілю проєкту обчислювальних систем використовуються індикатори підданості ризику (<strong>REI</strong>), закриття ризиків (<strong>RCR</strong>) та ескалації/вичерпання резерву (<strong>RER</strong>):
+        </p>
+
+        <div class="card-grid">
+          <div class="layer-bordered">
+            <span class="label">Індекс підданості ризику (REI)</span>
+            <div style="margin: var(--space-sm) 0;">$$\text{REI} = \sum_{i=1}^{n} (P_i \times I_i)$$</div>
+            <p class="kpi-sub" style="margin-bottom: 0;">Сума добутків імовірності та впливу (у балах або в $ як \(\sum \text{EMV}_i\)) усіх відкритих ризиків. Має спадати перед віхою релізу.</p>
+          </div>
+
+          <div class="layer-bordered">
+            <span class="label">Коефіцієнт закриття (RCR)</span>
+            <div style="margin: var(--space-sm) 0;">$$\text{RCR} = \frac{N_{\text{closed}}}{N_{\text{total}}} \times 100\%$$</div>
+            <p class="kpi-sub" style="margin-bottom: 0;">Частка ідентифікованих ризиків, успішно нейтралізованих або закритих. Перед ASIC tape-out цільовий поріг \(\ge 85\%\) для критичних ризиків.</p>
+          </div>
+
+          <div class="layer-bordered">
+            <span class="label">Коефіцієнт ескалації (RER)</span>
+            <div style="margin: var(--space-sm) 0;">$$\text{RER} = \frac{N_{\text{escalated}}}{N_{\text{total}}} \times 100\%$$</div>
+            <p class="kpi-sub" style="margin-bottom: 0;">Частка ризиків, що вийшли за межі повноважень PM і були передані керівництву/спонсору. Високий RER сигналізує про недостатній початковий резерв.</p>
+          </div>
+        </div>
+
+        <!-- Interactive 5: P x I Matrix & Live Metrics Register -->
+        <div class="layer" id="pxi-dashboard">
+          <span class="label">Інтерактивний тренажер 5.1 · Матриця P × I та живий реєстр ризиків</span>
+          <h3 style="margin-bottom: var(--space-sm);">Керуйте статусами інженерних ризиків та спостерігайте зміну REI, RCR і RER</h3>
+
+          <div class="kpi-grid" style="margin-bottom: var(--space-lg);">
+            <div class="layer-bordered">
+              <span class="label">REI (Бали / Вартість EMV)</span>
+              <span class="key-value" id="metric-rei">0.00</span>
+              <span class="kpi-sub" id="metric-emv">Очікуваний вплив: $0k</span>
+            </div>
+            <div class="layer-bordered">
+              <span class="label">RCR (Закриття ризиків)</span>
+              <span class="key-value" id="metric-rcr">0%</span>
+              <span class="kpi-sub" id="metric-rcr-sub">0 з 0 ризиків закрито</span>
+            </div>
+            <div class="layer-bordered">
+              <span class="label">RER (Ескалація)</span>
+              <span class="key-value" id="metric-rer">0%</span>
+              <span class="kpi-sub" id="metric-rer-sub">0 ризиків на рівні спонсора</span>
+            </div>
+            <div class="layer-bordered">
+              <span class="label">Активні критичні (\(P\times I \ge 0.35\))</span>
+              <span class="key-value" id="metric-crit">0</span>
+              <span class="kpi-sub">Потребують негайного реагування</span>
+            </div>
+          </div>
+
+          <div class="pxi-layout">
+            <div>
+              <span class="label" style="margin-bottom: var(--space-xs);">Матриця 5×5 (Ймовірність × Вплив, активні ризики)</span>
+              <div class="pxi-grid" id="pxi-matrix-grid" aria-label="Матриця ймовірності та впливу 5 на 5"></div>
+              <p class="kpi-sub" style="margin-top: var(--space-xs);">
+                Вісь Y — імовірність \(P\) (0.9…0.1); вісь X — вплив \(I\) (0.1…0.9) згідно з Table 4-2 / Figure 5-14 PMBOK 8th Ed.
+              </p>
+            </div>
+
+            <div>
+              <span class="label" style="margin-bottom: var(--space-xs);">Реєстр ризиків проєкту (Змініть статус для перерахунку)</span>
+              <div class="table-wrap" style="margin-bottom: var(--space-md);">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Ризик</th>
+                      <th class="num">P</th>
+                      <th class="num">I</th>
+                      <th class="num">P×I</th>
+                      <th>Статус</th>
+                    </tr>
+                  </thead>
+                  <tbody id="risk-register-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="layer-bordered">
+                <span class="label" style="margin-bottom: var(--space-sm);">Додати власний ризик до реєстру</span>
+                <div class="form-row-aligned">
+                  <div class="field-group">
+                    <label class="field-label" for="new-risk-title">Назва ризику</label>
+                    <input type="text" id="new-risk-title" placeholder="Напр.: Помилка PLL jitter">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="new-risk-p">Ймовірність P</label>
+                    <select id="new-risk-p">
+                      <option value="0.1">0.1 (Дуже низька ≤10%)</option>
+                      <option value="0.3">0.3 (Низька 11–30%)</option>
+                      <option value="0.5" selected>0.5 (Середня 31–50%)</option>
+                      <option value="0.7">0.7 (Висока 51–70%)</option>
+                      <option value="0.9">0.9 (Дуже висока &gt;70%)</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="new-risk-i">Вплив I</label>
+                    <select id="new-risk-i">
+                      <option value="0.1">0.1 (Незначний)</option>
+                      <option value="0.3">0.3 (Малий)</option>
+                      <option value="0.5">0.5 (Помірний)</option>
+                      <option value="0.7" selected>0.7 (Значний)</option>
+                      <option value="0.9">0.9 (Критичний)</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="new-risk-cost">Вплив, тис. $</label>
+                    <input type="number" id="new-risk-cost" min="1" max="500" value="30">
+                  </div>
+                  <button type="button" class="btn-primary" onclick="addCustomRisk()">
+                    <span>Додати</span>
+                    <i data-lucide="plus" width="16" height="16" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <p class="kpi-sub" id="new-risk-msg" style="margin-top: var(--space-xs); margin-bottom: 0; color: var(--error);"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.3 Self-check Quiz -->
+        <h3 style="margin-top: var(--space-xl);">5.3. Контрольні запитання для самоперевірки</h3>
+        <p>Перевірте засвоєння ключових положень теми. Прогрес та відповіді автоматично зберігаються у вашій сесії.</p>
+        <div id="quiz-container"></div>
+
+        <!-- 5.4 Engineering Seminar Case -->
+        <h3 style="margin-top: var(--space-xl);">5.4. Інженерний кейс для семінару: Контролер ADAS на SoC FPGA (ISO 26262)</h3>
+        <div class="layer-bordered">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="label">Семінарське завдання · Командне або індивідуальне рішення</span>
+              <h4 style="margin-bottom: 0;">Проєкт: Бортовий модуль комп'ютерного зору ADAS (Zynq UltraScale+ MPSoC, ASIL-B)</h4>
+            </div>
+            <span class="tag tag-warning">Бюджет WP: $420k · Термін: 10 міс.</span>
+          </div>
+
+          <p>
+            Ваша команда розробляє апаратно-програмний модуль розпізнавання перешкод на базі <strong>SoC FPGA</strong> для комерційного електротранспорту відповідно до вимог функціональної безпеки <strong>ISO 26262 (рівень ASIL-B)</strong>. На етапі переходу від схемотехніки до розведення плати та розробки ПЗ виявлено 4 ключові події. Оберіть оптимальну стратегію реагування для кожної з них та зафіксуйте обґрунтування розподілу резервів.
+          </p>
+
+          <div class="list-divided">
+            <div class="form-row-aligned">
+              <div>
+                <h4>Подія А (Загроза): Дефіцит автомобільної пам'яті LPDDR4 (-40…+125 °C)</h4>
+                <p class="kpi-sub" style="margin-bottom: 0;">Термін постачання зріс із 12 до 38 тижнів. Вплив на розклад: +4 місяці.</p>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="case-resp-a">Стратегія реагування (А)</label>
+                <select id="case-resp-a" onchange="saveCaseState()">
+                  <option value="">-- Оберіть стратегію --</option>
+                  <option value="mitigate">Пом'якшення: розведення посадкового місця під 2 альтернативні вендори + завчасний викуп партії з Contingency</option>
+                  <option value="accept">Пасивне прийняття: чекати постачання 38 тижнів без змін</option>
+                  <option value="exploit">Використання: збільшити обсяг пам'яті без потреби</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-aligned">
+              <div>
+                <h4>Подія Б (Загроза): Непроходження тесту на електромагнітну сумісність (EMC / CISPR 25)</h4>
+                <p class="kpi-sub" style="margin-bottom: 0;">Високочастотні лінії MIPI-CSI та Ethernet можуть перевищити норму випромінювання.</p>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="case-resp-b">Стратегія реагування (Б)</label>
+                <select id="case-resp-b" onchange="saveCaseState()">
+                  <option value="">-- Оберіть стратегію --</option>
+                  <option value="mitigate">Пом'якшення + Shift-Left: пре-комплаєнс тестування плати Rev A у камері + закладений резерв на Rev B</option>
+                  <option value="transfer">Передача: укласти SLA з лабораторією на аудит розведення до виробництва</option>
+                  <option value="ignore">Пропустити тест EMC до серійного випуску</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-aligned">
+              <div>
+                <h4>Подія В (Можливість): Готове сертифіковане IP-ядро CAN-FD із підтримкою ECC</h4>
+                <p class="kpi-sub" style="margin-bottom: 0;">Вендор пропонує готовий модуль, який скоротить верифікацію RTL на 5 тижнів.</p>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="case-resp-c">Стратегія реагування (В)</label>
+                <select id="case-resp-c" onchange="saveCaseState()">
+                  <option value="">-- Оберіть стратегію --</option>
+                  <option value="exploit">Використання (Exploit): інтегрувати сертифіковане IP-ядро та перенаправити інженерів на алгоритми комп'ютерного зору</option>
+                  <option value="avoid">Уникнення: повністю відмовитися від стандарту CAN-FD</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-aligned">
+              <div>
+                <h4>Подія Г (Невідоме невідоме): Зміна версії стандарту безпеки замовником на ASIL-C</h4>
+                <p class="kpi-sub" style="margin-bottom: 0;">Вимагає апаратного резервування ядер (Lockstep CPU), чого немає у поточному бюджеті PM.</p>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="case-resp-d">Стратегія реагування (Г)</label>
+                <select id="case-resp-d" onchange="saveCaseState()">
+                  <option value="">-- Оберіть стратегію --</option>
+                  <option value="escalate">Ескалація + Management Reserve: ініціювати Change Request до спонсора та CCB для вивільнення управлінського резерву</option>
+                  <option value="contingency">Використати власний Contingency Reserve без погодження зі спонсором</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-top: var(--space-lg);">
+            <label class="field-label" for="case-notes">Ваше обґрунтування адаптації (Tailoring) та розрахунку резервів для семінару</label>
+            <textarea id="case-notes" oninput="saveCaseState()" placeholder="Опишіть, який підхід (Hybrid Level 1/2) ви обираєте для апаратної і програмної частин ADAS, та як розподілите Contingency vs Management Reserve..."></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="evaluateCase()">
+              <span>Перевірити рішення кейсу</span>
+              <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn-secondary" onclick="exportCaseReport()">
+              <span>Експортувати звіт кейсу (.txt)</span>
+              <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="notice" id="case-feedback-box" style="display: none; margin-top: var(--space-md); margin-bottom: 0;">
+            <i data-lucide="info" class="notice-icon" width="20" height="20" aria-hidden="true"></i>
+            <div id="case-feedback-text"></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="btn-complete-sec-5" onclick="toggleSectionComplete('sec-5')">
+            <span>Позначити питання 05 як опрацьоване</span>
+            <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="lecture-footer">
+    <p style="margin-bottom: var(--space-xs); max-width: none;">
+      <strong>Джерела та нормативна база:</strong> Project Management Institute (PMI) — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), Eighth Edition (Section 2.7 Risk Performance Domain, Section 2.4 Finance Performance Domain, Section 3/4 Tailoring &amp; Development Approaches, Section 5 Tools and Techniques, Appendix X3 Artificial Intelligence); ISO 26262 Road Vehicles — Functional Safety; RTCA DO-254 Design Assurance Guidance for Airborne Electronic Hardware.
+    </p>
+    <p style="margin-bottom: 0; max-width: none;">
+      Навчальний матеріал підготовлено для дисципліни «Менеджмент проєктів обчислювальних систем» (спеціальність 123 «Комп'ютерна інженерія», 3 курс бакалаврату).
+    </p>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =====================================================================
+       DATA TABLES (using backtick template literals for apostrophe safety)
+       ===================================================================== */
+    const PROCESS_DATA = {
+      plan: {
+        title: `Plan Risk Management (Планування управління ризиками)`,
+        group: `Planning`,
+        desc: `Визначає правила, ролі, шкали ймовірності та впливу, категорії RBS і порогові значення ризик-апетиту до початку активної розробки.`,
+        inputs: [
+          `Статут проєкту (Project Charter)`,
+          `План управління проєктом (усі наявні компоненти)`,
+          `Реєстр стейкхолдерів (Stakeholder Register)`,
+          `Фактори середовища підприємства (EEFs)`,
+          `Організаційні активи процесів (OPAs)`
+        ],
+        tools: [
+          `Експертне судження (Expert Judgment)`,
+          `Збір даних: інтерв'ю зі спонсором і провідними інженерами`,
+          `Аналіз даних: аналіз ризик-апетиту стейкхолдерів`,
+          `Наради (Meetings) з формування Risk Management Plan`
+        ],
+        outputs: [
+          `Оновлення плану управління проєктом: План управління ризиками (Risk Management Plan)`
+        ],
+        example: `Перед початком проєктування промислового ПЛК на FPGA команда фіксує у Risk Management Plan шкалу впливу на розклад (наприклад, High = 3–6 місяців) та встановлює нульовий поріг толерантності для порушень електробезпеки.`
+      },
+      identify: {
+        title: `Identify Risks (Ідентифікація ризиків)`,
+        group: `Planning (ітеративно впродовж усього проєкту)`,
+        desc: `Виявлення індивідуальних загроз, можливостей і джерел загального ризику проєкту, відокремлення реальних ризиків від загальних побоювань.`,
+        inputs: [
+          `Плани управління (вимогами, розкладом, якістю, ресурсами, фінансами, ризиками) та базові плани (Scope, Schedule, Cost)`,
+          `Документи проєкту: журнал припущень, оцінки вартості/тривалості, реєстр проблем, уроки минулих проєктів, вимоги, реєстр стейкхолдерів`,
+          `Угоди та контракти (Agreements), EEFs, OPAs`
+        ],
+        tools: [
+          `Експертне судження та фасилітовані наради`,
+          `Збір даних: мозковий штурм, контрольні списки (Checklists), інтерв'ю`,
+          `Аналіз даних: аналіз першопричин (Root Cause), SWOT, аналіз припущень і документів`,
+          `Списки підказок (Prompt Lists), Штучний інтелект (Artificial Intelligence)`
+        ],
+        outputs: [
+          `Реєстр ризиків (Risk Register)`,
+          `Звіт про ризики (Risk Report)`,
+          `Оновлення документів: Assumption Log, Issue Log, Lessons Learned Register`
+        ],
+        example: `За допомогою AI-інструменту перевірки BOM та контрольного списку (Checklist) команда виявляє ризик зняття з виробництва кварцового генератора (NRND) та можливість заміни інтерфейсу SPI на QSPI для прискорення завантаження FPGA.`
+      },
+      analyze: {
+        title: `Perform Risk Analysis (Якісний та кількісний аналіз ризиків)`,
+        group: `Planning (ітеративно)`,
+        desc: `Ітеративне поєднання якісного аналізу (пріоритезація за ймовірністю та впливом) і кількісного аналізу (числове моделювання сукупного ефекту на цілі проєкту).`,
+        inputs: [
+          `План управління ризиками та базові плани (Scope, Schedule, Cost)`,
+          `Реєстр ризиків, звіт про ризики, журнал припущень`,
+          `Оцінки вартості та тривалості, EEFs, OPAs`
+        ],
+        tools: [
+          `Якісні: оцінка ймовірності й впливу (P×I), матриця P×I, категоризація ризиків (RBS / WBS)`,
+          `Кількісні: симуляція Монте-Карло (S-криві), аналіз чутливості (торнадо-діаграми), дерева рішень (EMV), регресійний аналіз`,
+          `Аналіз резервів (Reserve Analysis) та AI-оцінка впливу ризиків`
+        ],
+        outputs: [
+          `Оновлений Реєстр ризиків (пріоритезовані оцінки P×I, категорії, терміновість)`,
+          `Оновлений Звіт про ризики (S-криві ймовірної вартості/термінів, агрегований ризик проєкту)`
+        ],
+        example: `Якісний аналіз виділяє 3 критичні ризики (Timing Closure, EMI, постачання DDR4). Далі симуляція Монте-Карло по мережевому графіку показує, що ймовірність завершити tape-out в межах 8 місяців без резерву становить лише 42%, тому закладається 6-тижневий буфер.`
+      },
+      respond: {
+        title: `Plan Risk Responses (Планування реагування на ризики)`,
+        group: `Planning (упродовж життєвого циклу)`,
+        desc: `Вибір оптимальних стратегій, призначення власників ризиків (Risk Owners), виділення ресурсів/резервів та оновлення планів проєкту.`,
+        inputs: [
+          `План управління проєктом (Resource, Risk plans; Scope, Schedule, Cost baselines)`,
+          `Реєстр ризиків, звіт про ризики, реєстр стейкхолдерів`,
+          `EEFs та OPAs`
+        ],
+        tools: [
+          `Експертне судження та аналіз альтернатив (Alternative Analysis)`,
+          `Аналіз «витрати–вигоди» (Cost-Benefit Analysis)`,
+          `Багатокритеріальний аналіз рішень (MCDA)`,
+          `Стратегії для загроз (Avoid, Transfer, Mitigate, Accept, Escalate), можливостей (Exploit, Enhance, Share, Accept, Escalate) та резервування`
+        ],
+        outputs: [
+          `Запити на зміни (Change Requests)`,
+          `Оновлення плану управління проєктом`,
+          `Оновлення документів: Assumption Log, Cost Forecasts, Project Schedule, Project Team Assignments, Risk Register, Risk Report`
+        ],
+        example: `Для загрози зриву термінів тестування плати обирається стратегія «Пом'якшення»: проєктування тестового JTAG/Boundary-Scan роз'єму на PCB і резервування $18k на оренду високочастотного осцилографа 16 ГГц.`
+      },
+      implement: {
+        title: `Implement Risk Responses (Реалізація реагування на ризики)`,
+        group: `Executing`,
+        desc: `Виконання узгоджених планів дій відповідальними власниками ризиків при настанні умов чи тригерів, запобігання ефекту «залишеного на папері реєстру».`,
+        inputs: [
+          `План управління ризиками`,
+          `Реєстр ризиків, звіт про ризики, реєстр уроків`,
+          `OPAs`
+        ],
+        tools: [
+          `Експертне судження`,
+          `Міжособистісні та командні навички: вплив (Influencing) для забезпечення виконання дій у матричних командах`,
+          `Інформаційна система управління проєктами (PMIS)`
+        ],
+        outputs: [
+          `Запити на зміни (Change Requests)`,
+          `Оновлення документів: Issue Log, Lessons Learned Register, Project Team Assignments, Risk Register, Risk Report`
+        ],
+        example: `Коли індикатор lead-time мікроконтролера перевищує поріг у 16 тижнів, власник ризику негайно активує заздалегідь погоджений план: розміщує замовлення у дистриб'ютора-дублера та фіксує статус у PMIS.`
+      },
+      monitor: {
+        title: `Monitor Risks (Моніторинг ризиків)`,
+        group: `Monitoring and Controlling`,
+        desc: `Відстеження виконання реагувань, моніторинг ідентифікованих і залишкових ризиків, виявлення нових або вторинних ризиків та оцінка достатності резервів.`,
+        inputs: [
+          `План управління ризиками`,
+          `Документи проєкту (Issue Log, Lessons Learned, Risk Register, Risk Report)`,
+          `Дані про виконання робіт (Work Performance Data) та звіти (Work Performance Reports)`,
+          `OPAs`
+        ],
+        tools: [
+          `Аналіз даних: аналіз технічних показників (Technical Performance Analysis), аналіз резервів (Reserve Analysis)`,
+          `Аудити ризиків (Risk Audits)`,
+          `Наради (регулярні огляди статусу ризиків)`
+        ],
+        outputs: [
+          `Інформація про виконання робіт (Work Performance Information)`,
+          `Запити на зміни (Change Requests)`,
+          `Оновлення плану управління проєктом та документів (Assumption Log, Issue Log, Lessons Learned, Risk Register, Risk Report)`
+        ],
+        example: `На щотижневому технічному огляді аналіз Technical Performance Measures показує запас частоти FPGA лише 2% при порогові 10%. Проводиться аудит ризиків, відкривається новий ризик таймінгу та перевіряється залишок Contingency Reserve.`
+      }
+    };
+
+    const DOMAIN_INTERACTIONS = {
+      governance: {
+        code: `Взаємодія 2.7 ↔ 2.1`,
+        title: `Ризики ↔ Врядування (Governance)`,
+        fromRisk: `Передає інформацію про ескальовані критичні загрози (вищі за поріг PM), рівень агрегованого ризику проєкту (Overall Risk) та запити на вивільнення Management Reserve.`,
+        toRisk: `Задає корпоративний ризик-апетит, регуляторні рамки комплаєнсу (ISO 26262, DO-254, GDPR/CRA), структуру комітету контролю змін (CCB) та критерії зупинки або переорієнтації проєкту.`,
+        engCase: `Під час розробки бортового комп'ютера БПЛА врядування встановлює обов'язковий Stage Gate перед виробництвом серійних плат: без закриття 100% критичних ризиків безпеки DO-254 фінансування наступного етапу не відкривається.`
+      },
+      scope: {
+        code: `Взаємодія 2.7 ↔ 2.2`,
+        title: `Ризики ↔ Зміст і якість (Scope & Quality)`,
+        fromRisk: `Ініціює уточнення технічних вимог, додавання завдань тестування чи проєктування резервних механізмів (наприклад, watchdog-таймерів, ECC-пам'яті) для зниження вразливостей.`,
+        toRisk: `Кожна зміна змісту (наприклад, додавання бездротового модуля Wi-Fi 6 або шифрування AES-GCM) генерує нові ризики архітектури та якості. Підхід Shift-Left у якості зменшує ризик пізніх дефектів.`,
+        engCase: `Додавання вимоги апаратного криптозахисту в середині проєкту збільшує заповнення LUT FPGA до 92%, що породжує ризик непроходження маршрутизації (Place & Route) та вимагає перегляду WBS.`
+      },
+      schedule: {
+        code: `Взаємодія 2.7 ↔ 2.3`,
+        title: `Ризики ↔ Розклад (Schedule)`,
+        fromRisk: `Визначає необхідні часові буфери (Schedule Reserves) на критичному шляху (CPM), а також часові вікна для реалізації планів реагування (наприклад, паралельне прототипування).`,
+        toRisk: `Стислі директивні терміни (Time-to-Market) змушують паралелити розробку схеми й ПЗ, підвищуючи ймовірність конфліктів інтеграції та затримок через довгі lead-times мікросхем.`,
+        engCase: `Кількісний аналіз ризиків показує 40% імовірності затримки сертифікації на 3 тижні; команда додає відповідний буфер перед віхою відвантаження першої партії клієнту.`
+      },
+      finance: {
+        code: `Взаємодія 2.7 ↔ 2.4`,
+        title: `Ризики ↔ Фінанси (Finance)`,
+        fromRisk: `Обґрунтовує розмір Contingency Reserve (через EMV та аналіз резервів) і сигналізує про потребу в Management Reserve при настанні непередбачуваних подій.`,
+        toRisk: `Бюджетні обмеження та інфляція цін на комплектуючі звужують доступні стратегії реагування (наприклад, неможливість тримати «гарячий» резерв на дорогому складі компонентів).`,
+        engCase: `Аналіз витрати–вигоди доводить, що вкладення $15k у попереднє тепловізійне моделювання плати зменшує очікуваний ризик переробки (EMV = $90k) у 6 разів, оптимізуючи CPI проєкту.`
+      },
+      stakeholders: {
+        code: `Взаємодія 2.7 ↔ 2.5`,
+        title: `Ризики ↔ Стейкхолдери (Stakeholders)`,
+        fromRisk: `Забезпечує прозору комунікацію про ризики затримки чи зміни характеристик, формує довіру замовника та регуляторів через завчасні попередження.`,
+        toRisk: `Стейкхолдери (замовник, постачальники чипів, сертифікаційні органи) є першоджерелом інформації про приховані ризики та носіями різного ризик-апетиту.`,
+        engCase: `Раннє залучення виробника PCB (DFM-аудит) на етапі трасування виявляє технологічний ризик міжшарових переходів (microvias), який усувається до передачі Gerber-файлів.`
+      },
+      resources: {
+        code: `Взаємодія 2.7 ↔ 2.6`,
+        title: `Ризики ↔ Ресурси (Resources)`,
+        fromRisk: `Виявляє вузькі місця компетенцій (Single Point of Failure у команді) та потребу в резервуванні спеціалізованого обладнання (HIL-стенди, кліматичні камери).`,
+        toRisk: `Висока завантаженість інженерів на суміжних проєктах або звільнення ключового верифікатора UVM/SystemVerilog створює прямі загрози зриву графіка й деградації якості.`,
+        engCase: `Ризик втрати єдиного фахівця з драйверів ядра Linux пом'якшується впровадженням парного код-рев'ю та документуванням архітектури BSP впродовж усього циклу розробки.`
+      }
+    };
+
+    const INITIAL_RISKS = [
+      { id: 1, title: `Затримка постачання FPGA-кристалів XCVU9P (+14 тиж.)`, p: 0.7, i: 0.9, cost: 85, type: `threat`, status: `active` },
+      { id: 2, title: `Непроходження Timing Closure на частоті 400 МГц`, p: 0.5, i: 0.7, cost: 40, type: `threat`, status: `mitigated` },
+      { id: 3, title: `Перевищення рівня випромінювання EMC на тесті CISPR`, p: 0.3, i: 0.7, cost: 35, type: `threat`, status: `active` },
+      { id: 4, title: `Помилка розпіновки BGA-роз'єму у першій ревізії PCB`, p: 0.3, i: 0.5, cost: 18, type: `threat`, status: `closed` },
+      { id: 5, title: `Зміна версії стандарту замовником на етапі інтеграції`, p: 0.5, i: 0.9, cost: 110, type: `threat`, status: `escalated` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. Хто несе відповідальність і має повноваження щодо вивільнення Management Reserve (управлінського резерву) у проєкті?`,
+        options: [
+          `Керівник проєкту (PM) за власним рішенням під час виконання робіт`,
+          `Вище керівництво або спонсор проєкту через процедуру запиту на зміну до базового плану`,
+          `Власник окремого ризику (Risk Owner) при настанні ідентифікованого тригера`,
+          `Фінансовий аудитор після закриття проєкту`
+        ],
+        correct: 1,
+        explanation: `Management Reserve призначений для непередбачуваних робіт (unknown-unknowns) і знаходиться поза Cost Baseline. Право його вивільнення належить спонсору чи вищому керівництву (через Change Request). Оперативним резервом PM є Contingency Reserve.`
+      },
+      {
+        q: `2. Яка ключова структурна зміна відбулася у процесах ризик-менеджменту в PMBOK® Guide 8th Edition порівняно з класичним поділом на 7 процесів?`,
+        options: [
+          `Видалено процес ідентифікації ризиків як окремий крок`,
+          `Якісний (Qualitative) та кількісний (Quantitative) аналіз об'єднано в єдиний ітеративний процес Perform Risk Analysis`,
+          `Управління можливостями виключено зі сфери виконання «Ризики»`,
+          `Моніторинг ризиків перенесено виключно до етапу закриття проєкту`
+        ],
+        correct: 1,
+        explanation: `У PMBOK® Guide 8th Edition (розділ 2.7.2) шість процесів: Plan Risk Management, Identify Risks, Perform Risk Analysis (що ітеративно поєднує якісний та кількісний аналіз), Plan Risk Responses, Implement Risk Responses і Monitor Risks.`
+      },
+      {
+        q: `3. Команда проєкту розробляє критичний контролер гальмівної системи автомобіля (ISO 26262 ASIL-D) на базі нового SoC. Який підхід (Tailoring) є найдоцільнішим для апаратної і верифікаційної частини?`,
+        options: [
+          `Чистий Agile без документації та формального реєстру ризиків`,
+          `Предиктивний або переважно предиктивний гібрид (Hybrid Level 1) із жорстким контролем змін, FMEA/FTA та формальними Stage Gates`,
+          `Пасивне прийняття всіх технічних ризиків до серійного виробництва`,
+          `Відмова від плану управління ризиками на користь неформальних чатів`
+        ],
+        correct: 1,
+        explanation: `Високі регуляторні вимоги безпеки (ISO 26262 / DO-254) та критична вартість помилки вимагають предиктивної строгості, ретельної простежуваності вимог, кількісного аналізу та проходження формальних контрольних точок.`
+      },
+      {
+        q: `4. Проєкт має 10 ідентифікованих ризиків: 6 закрито, 2 активні (P=0.5, I=0.8 та P=0.3, I=0.5), 1 пом'якшено (залишковий P=0.1, I=0.4) і 1 ескальовано спонсору (P=0.5, I=0.9). Чому дорівнює коефіцієнт закриття ризиків (RCR)?`,
+        options: [
+          `40%`,
+          `60%`,
+          `80%`,
+          `10%`
+        ],
+        correct: 1,
+        explanation: `RCR = (N_closed / N_total) × 100% = (6 / 10) × 100% = 60%. Водночас RER (коефіцієнт ескалації) дорівнює 1 / 10 = 10%.`
+      },
+      {
+        q: `5. Яку стратегію реагування застосовано, якщо команда FPGA-проєкту купує готове сертифіковане IP-ядро контролера PCIe у партнера, щоб скоротити графік на 6 тижнів і розділити вигоду від раннього виходу на ринок?`,
+        options: [
+          `Пом'якшення загрози (Mitigate)`,
+          `Передача загрози (Transfer)`,
+          `Використання або Розподіл можливості (Exploit / Share Opportunity)`,
+          `Ескалація загрози (Escalate)`
+        ],
+        correct: 2,
+        explanation: `Скорочення терміну виходу на ринок із вигодою — це позитивний ризик (можливість). Залучення партнера для реалізації позитивного ефекту відповідає стратегіям Share або Exploit Opportunity.`
+      }
+    ];
+
+    /* =====================================================================
+       APPLICATION STATE (persisted via window.notebookAppApi)
+       ===================================================================== */
+    let appState = {
+      completedSections: [],
+      reserveCalc: {
+        wpCost: 300,
+        contPct: 15,
+        mgmtPct: 10,
+        policy: `inside`
+      },
+      selectedProcess: `plan`,
+      tailoring: {
+        safety: `med`,
+        stability: `med`,
+        cost: `med`,
+        supply: `high`
+      },
+      selectedDomain: `governance`,
+      risks: JSON.parse(JSON.stringify(INITIAL_RISKS)),
+      quizAnswers: {},
+      seminarCase: {
+        a: ``,
+        b: ``,
+        c: ``,
+        d: ``,
+        notes: ``
+      }
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.warn('State save warning:', err);
+      }
+    }
+
+    /* =====================================================================
+       NAVIGATION & PROGRESS TRACKING
+       ===================================================================== */
+    function updateProgressUI() {
+      const total = 5;
+      const doneCount = appState.completedSections.length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      const kpiCount = document.getElementById('kpi-progress-count');
+      if (kpiCount) kpiCount.textContent = `${doneCount} / ${total}`;
+
+      const kpiLabel = document.getElementById('kpi-progress-label');
+      if (kpiLabel) {
+        kpiLabel.textContent = doneCount === total
+          ? `Усі 5 питань лекції опрацьовано`
+          : `Залишилось опрацювати: ${total - doneCount} розд.`;
+      }
+
+      const bar = document.getElementById('sidebar-progress-bar');
+      if (bar) bar.style.width = `${pct}%`;
+
+      const sideText = document.getElementById('sidebar-progress-text');
+      if (sideText) sideText.textContent = `Виконано ${pct}% матеріалу`;
+
+      for (let i = 1; i <= 5; i++) {
+        const id = `sec-${i}`;
+        const isDone = appState.completedSections.includes(id);
+        const mark = document.getElementById(`mark-${id}`);
+        if (mark) mark.textContent = isDone ? `[OK]` : ``;
+
+        const btn = document.getElementById(`btn-complete-${id}`);
+        if (btn) {
+          const span = btn.querySelector('span');
+          if (isDone) {
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-done');
+            if (span) span.textContent = `Питання 0${i} опрацьовано (скасувати)`;
+          } else {
+            btn.classList.remove('btn-done');
+            btn.classList.add('btn-primary');
+            if (span) span.textContent = `Позначити питання 0${i} як опрацьоване`;
+          }
+        }
+      }
+    }
+
+    function toggleSectionComplete(secId) {
+      const idx = appState.completedSections.indexOf(secId);
+      if (idx === -1) {
+        appState.completedSections.push(secId);
+      } else {
+        appState.completedSections.splice(idx, 1);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function setupScrollSpy() {
+      const links = document.querySelectorAll('.side-nav-link');
+      const sections = document.querySelectorAll('section.lecture-section');
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            links.forEach((lnk) => {
+              if (lnk.dataset.nav === id) {
+                lnk.classList.add('is-active');
+              } else {
+                lnk.classList.remove('is-active');
+              }
+            });
+          }
+        });
+      }, { threshold: 0.2, rootMargin: '-10% 0px -65% 0px' });
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    /* =====================================================================
+       INTERACTIVE 1: RESERVE SIMULATOR (DEDICATED SYNC HANDLERS)
+       ===================================================================== */
+    function syncWpFromSlider(val) {
+      const num = document.getElementById('wp-cost-num');
+      if (num) num.value = val;
+      updateBudgetSim();
+    }
+    function syncWpFromNumber(val) {
+      const clamped = Math.max(50, Math.min(1000, Number(val) || 50));
+      const slider = document.getElementById('wp-cost-slider');
+      if (slider) slider.value = clamped;
+      updateBudgetSim();
+    }
+
+    function syncContFromSlider(val) {
+      const num = document.getElementById('cont-pct-num');
+      if (num) num.value = val;
+      updateBudgetSim();
+    }
+    function syncContFromNumber(val) {
+      const clamped = Math.max(2, Math.min(35, Number(val) || 2));
+      const slider = document.getElementById('cont-pct-slider');
+      if (slider) slider.value = clamped;
+      updateBudgetSim();
+    }
+
+    function syncMgmtFromSlider(val) {
+      const num = document.getElementById('mgmt-pct-num');
+      if (num) num.value = val;
+      updateBudgetSim();
+    }
+    function syncMgmtFromNumber(val) {
+      const clamped = Math.max(2, Math.min(25, Number(val) || 2));
+      const slider = document.getElementById('mgmt-pct-slider');
+      if (slider) slider.value = clamped;
+      updateBudgetSim();
+    }
+
+    function applyBudgetPreset(preset) {
+      const presets = {
+        iot: { wpCost: 120, contPct: 12, mgmtPct: 8, policy: `inside` },
+        fpga: { wpCost: 380, contPct: 18, mgmtPct: 12, policy: `inside` },
+        asic: { wpCost: 850, contPct: 25, mgmtPct: 15, policy: `outside` }
+      };
+      const p = presets[preset];
+      if (!p) return;
+
+      const wpS = document.getElementById('wp-cost-slider');
+      const wpN = document.getElementById('wp-cost-num');
+      const cS = document.getElementById('cont-pct-slider');
+      const cN = document.getElementById('cont-pct-num');
+      const mS = document.getElementById('mgmt-pct-slider');
+      const mN = document.getElementById('mgmt-pct-num');
+      const pol = document.getElementById('baseline-policy');
+
+      if (wpS) wpS.value = p.wpCost;
+      if (wpN) wpN.value = p.wpCost;
+      if (cS) cS.value = p.contPct;
+      if (cN) cN.value = p.contPct;
+      if (mS) mS.value = p.mgmtPct;
+      if (mN) mN.value = p.mgmtPct;
+      if (pol) pol.value = p.policy;
+
+      updateBudgetSim();
+    }
+
+    function updateBudgetSim() {
+      const wpEl = document.getElementById('wp-cost-num');
+      const contEl = document.getElementById('cont-pct-num');
+      const mgmtEl = document.getElementById('mgmt-pct-num');
+      const polEl = document.getElementById('baseline-policy');
+
+      const wp = Math.max(50, Math.min(1000, Number(wpEl ? wpEl.value : 300) || 300));
+      const contPct = Math.max(2, Math.min(35, Number(contEl ? contEl.value : 15) || 15));
+      const mgmtPct = Math.max(2, Math.min(25, Number(mgmtEl ? mgmtEl.value : 10) || 10));
+      const policy = polEl ? polEl.value : `inside`;
+
+      const contVal = Math.round(wp * (contPct / 100));
+      const baseline = policy === `inside` ? (wp + contVal) : wp;
+      const mgmtVal = Math.round(baseline * (mgmtPct / 100));
+      const totalBudget = wp + contVal + mgmtVal;
+
+      const wpShare = ((wp / totalBudget) * 100).toFixed(1);
+      const contShare = ((contVal / totalBudget) * 100).toFixed(1);
+      const mgmtShare = ((mgmtVal / totalBudget) * 100).toFixed(1);
+
+      const barWp = document.getElementById('bar-wp');
+      const barCont = document.getElementById('bar-cont');
+      const barMgmt = document.getElementById('bar-mgmt');
+      if (barWp) {
+        barWp.style.width = `${wpShare}%`;
+        barWp.textContent = `WP $${wp}k`;
+      }
+      if (barCont) {
+        barCont.style.width = `${contShare}%`;
+        barCont.textContent = `CR $${contVal}k`;
+      }
+      if (barMgmt) {
+        barMgmt.style.width = `${mgmtShare}%`;
+        barMgmt.textContent = `MR $${mgmtVal}k`;
+      }
+
+      const outBase = document.getElementById('out-baseline');
+      const outBaseNote = document.getElementById('out-baseline-note');
+      const outTotal = document.getElementById('out-total-budget');
+      const outAuth = document.getElementById('out-authority');
+
+      if (outBase) outBase.textContent = `$${baseline}k`;
+      if (outBaseNote) {
+        outBaseNote.textContent = policy === `inside`
+          ? `Сценарій A: WP ($${wp}k) + Contingency ($${contVal}k)`
+          : `Сценарій Б: Лише WP ($${wp}k); Contingency ($${contVal}k) окремо`;
+      }
+      if (outTotal) outTotal.textContent = `$${totalBudget}k`;
+      if (outAuth) outAuth.textContent = `$${contVal}k / $${mgmtVal}k`;
+
+      appState.reserveCalc = { wpCost: wp, contPct, mgmtPct, policy };
+      persistState();
+    }
+
+    /* =====================================================================
+       INTERACTIVE 2: ITTO PROCESS EXPLORER
+       ===================================================================== */
+    function renderProcess(procKey) {
+      const data = PROCESS_DATA[procKey] || PROCESS_DATA.plan;
+
+      const tabs = document.querySelectorAll('#itto-explorer .tab-btn');
+      tabs.forEach((t) => {
+        const active = t.dataset.proc === procKey;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      const titleEl = document.getElementById('proc-title');
+      const descEl = document.getElementById('proc-desc');
+      const groupEl = document.getElementById('proc-group-tag');
+      const inEl = document.getElementById('proc-inputs');
+      const toolsEl = document.getElementById('proc-tools');
+      const outEl = document.getElementById('proc-outputs');
+      const engEl = document.getElementById('proc-eng-example');
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (groupEl) groupEl.textContent = `Група: ${data.group}`;
+      if (engEl) engEl.textContent = data.example;
+
+      if (inEl) inEl.innerHTML = data.inputs.map((x) => `<li>${x}</li>`).join('');
+      if (toolsEl) toolsEl.innerHTML = data.tools.map((x) => `<li>${x}</li>`).join('');
+      if (outEl) outEl.innerHTML = data.outputs.map((x) => `<li>${x}</li>`).join('');
+    }
+
+    function selectProcess(procKey) {
+      appState.selectedProcess = procKey;
+      renderProcess(procKey);
+      persistState();
+    }
+
+    /* =====================================================================
+       INTERACTIVE 3: TAILORING CONFIGURATOR
+       ===================================================================== */
+    function applyTailoringPreset(preset) {
+      const map = {
+        asic: { safety: `med`, stability: `high`, cost: `high`, supply: `high` },
+        iso: { safety: `high`, stability: `high`, cost: `high`, supply: `high` },
+        iot: { safety: `low`, stability: `med`, cost: `low`, supply: `high` }
+      };
+      const cfg = map[preset];
+      if (!cfg) return;
+
+      const sEl = document.getElementById('tailor-safety');
+      const stEl = document.getElementById('tailor-stability');
+      const cEl = document.getElementById('tailor-cost');
+      const supEl = document.getElementById('tailor-supply');
+
+      if (sEl) sEl.value = cfg.safety;
+      if (stEl) stEl.value = cfg.stability;
+      if (cEl) cEl.value = cfg.cost;
+      if (supEl) supEl.value = cfg.supply;
+
+      updateTailoring();
+    }
+
+    function updateTailoring() {
+      const safety = document.getElementById('tailor-safety')?.value || `med`;
+      const stability = document.getElementById('tailor-stability')?.value || `med`;
+      const cost = document.getElementById('tailor-cost')?.value || `med`;
+      const supply = document.getElementById('tailor-supply')?.value || `low`;
+
+      appState.tailoring = { safety, stability, cost, supply };
+
+      let title = ``;
+      let badge = ``;
+      let desc = ``;
+      const practices = [];
+
+      if (safety === `high` || (cost === `high` && stability === `high`)) {
+        badge = `Предиктивний / Hybrid Level 1`;
+        title = `Переважно предиктивний підхід із формальними Stage Gates`;
+        desc = `Висока ціна дефекту або жорсткі стандарти безпеки (ISO 26262, DO-254) вимагають чіткого базового плану та верифікації до заморожування апаратури.`;
+        practices.push(`Обов'язковий формальний реєстр ризиків з трасуванням вимог безпеки (FMEA / FTA).`);
+        practices.push(`Кількісний аналіз (Монте-Карло) для визначення буферів перед tape-out або сертифікацією.`);
+        practices.push(`Зміни до базових специфікацій проходять виключно через Раду контролю змін (CCB).`);
+      } else if (stability === `low` && cost === `low` && safety === `low`) {
+        badge = `Адаптивний (Agile / Iterative)`;
+        title = `Адаптивний ітеративний підхід (2-тижневі спринти)`;
+        desc = `Низька вартість виправлень (OTA-оновлення) та мінливі вимоги дозволяють мінімізувати ризики за рахунок частих інкрементальних релізів і швидкого зворотного зв'язку.`;
+        practices.push(`Управління ризиками через пріоритезований Risk-Adjusted Backlog і короткі архітектурні спайки.`);
+        practices.push(`Щоденний моніторинг перешкод (Impediment List) та перегляд ризиків на кожній ретроспективі.`);
+        practices.push(`Мінімальна бюрократія: гнучке коригування обсягу робіт замість великих фінансових резервів.`);
+      } else {
+        badge = `Гібридний (Hybrid Level 2 / 3)`;
+        title = `Двоконтурний гібридний підхід: Hardware (Predictive) + Software (Agile)`;
+        desc = `Оптимальний варіант для сучасних вбудованих і FPGA-систем: фізичне проєктування та закупівля компонентів плануються предиктивно, а BSP/RTOS/IoT-логіка — ітеративно.`;
+        practices.push(`Розділення ризик-реєстру на контур плати/корпусу (віхи DFM, EVT, DVT) та беклог прошивки.`);
+        practices.push(`Застосування HIL-стендів (Hardware-in-the-Loop) для тестування ПЗ ще до приходу фінальної ревізії плати.`);
+      }
+
+      if (supply === `high`) {
+        practices.push(`Спеціальний трекінг ланцюгів постачання: дублювання критичних позицій BOM та ранній викуп мікросхем (Long-Lead Items).`);
+      }
+
+      const badgeEl = document.getElementById('tailor-badge');
+      const titleEl = document.getElementById('tailor-result-title');
+      const descEl = document.getElementById('tailor-result-desc');
+      const listEl = document.getElementById('tailor-practices');
+
+      if (badgeEl) badgeEl.textContent = badge;
+      if (titleEl) titleEl.textContent = title;
+      if (descEl) descEl.textContent = desc;
+      if (listEl) listEl.innerHTML = practices.map((p) => `<li>${p}</li>`).join('');
+
+      persistState();
+    }
+
+    /* =====================================================================
+       INTERACTIVE 4: DOMAIN INTERACTION EXPLORER
+       ===================================================================== */
+    function renderDomain(domKey) {
+      const data = DOMAIN_INTERACTIONS[domKey] || DOMAIN_INTERACTIONS.governance;
+      const keys = [`governance`, `scope`, `schedule`, `finance`, `stakeholders`, `resources`];
+
+      keys.forEach((k) => {
+        const isSel = k === domKey;
+        const rect = document.getElementById(`node-${k}`);
+        const edge = document.getElementById(`edge-${k}`);
+        if (rect) {
+          rect.setAttribute('fill', isSel ? 'var(--primary-container)' : 'var(--surface-container)');
+          rect.setAttribute('stroke', isSel ? 'var(--primary)' : 'var(--outline)');
+          rect.setAttribute('stroke-width', isSel ? '2' : '1');
+        }
+        if (edge) {
+          edge.setAttribute('stroke', isSel ? 'var(--primary)' : 'var(--outline-variant)');
+          edge.setAttribute('stroke-width', isSel ? '2.5' : '1.5');
+        }
+      });
+
+      const btns = document.querySelectorAll('.domain-node-btn');
+      btns.forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.dom === domKey);
+      });
+
+      const codeEl = document.getElementById('dom-code');
+      const titleEl = document.getElementById('dom-title');
+      const fromEl = document.getElementById('dom-from-risk');
+      const toEl = document.getElementById('dom-to-risk');
+      const caseEl = document.getElementById('dom-eng-case');
+
+      if (codeEl) codeEl.textContent = data.code;
+      if (titleEl) titleEl.textContent = data.title;
+      if (fromEl) fromEl.textContent = data.fromRisk;
+      if (toEl) toEl.textContent = data.toRisk;
+      if (caseEl) caseEl.textContent = data.engCase;
+    }
+
+    function selectDomain(domKey) {
+      appState.selectedDomain = domKey;
+      renderDomain(domKey);
+      persistState();
+    }
+
+    /* =====================================================================
+       INTERACTIVE 5: P x I MATRIX & LIVE REI / RCR / RER TRACKER
+       ===================================================================== */
+    function renderMatrixAndMetrics() {
+      const risks = appState.risks;
+      const total = risks.length || 1;
+
+      let rei = 0;
+      let totalEmv = 0;
+      let closedCount = 0;
+      let escalatedCount = 0;
+      let critActiveCount = 0;
+
+      const activeCounts = {};
+
+      risks.forEach((r) => {
+        const score = r.p * r.i;
+        if (r.status === `closed`) {
+          closedCount++;
+        } else if (r.status === `escalated`) {
+          escalatedCount++;
+          rei += score;
+          totalEmv += r.p * r.cost;
+        } else {
+          const factor = r.status === `mitigated` ? 0.45 : 1.0;
+          rei += score * factor;
+          totalEmv += r.p * r.cost * factor;
+          if (score * factor >= 0.35) critActiveCount++;
+
+          const key = `${r.p.toFixed(1)}_${r.i.toFixed(1)}`;
+          activeCounts[key] = (activeCounts[key] || 0) + 1;
+        }
+      });
+
+      const rcr = Math.round((closedCount / total) * 100);
+      const rer = Math.round((escalatedCount / total) * 100);
+
+      const reiEl = document.getElementById('metric-rei');
+      const emvEl = document.getElementById('metric-emv');
+      const rcrEl = document.getElementById('metric-rcr');
+      const rcrSub = document.getElementById('metric-rcr-sub');
+      const rerEl = document.getElementById('metric-rer');
+      const rerSub = document.getElementById('metric-rer-sub');
+      const critEl = document.getElementById('metric-crit');
+
+      if (reiEl) reiEl.textContent = rei.toFixed(2);
+      if (emvEl) emvEl.textContent = `Очікуваний вплив: $${totalEmv.toFixed(1)}k`;
+      if (rcrEl) rcrEl.textContent = `${rcr}%`;
+      if (rcrSub) rcrSub.textContent = `${closedCount} з ${risks.length} ризиків закрито`;
+      if (rerEl) rerEl.textContent = `${rer}%`;
+      if (rerSub) rerSub.textContent = `${escalatedCount} ризик(ів) на рівні спонсора`;
+      if (critEl) critEl.textContent = `${critActiveCount}`;
+
+      // Render 5x5 Matrix
+      const grid = document.getElementById('pxi-matrix-grid');
+      if (grid) {
+        const pLevels = [0.9, 0.7, 0.5, 0.3, 0.1];
+        const iLevels = [0.1, 0.3, 0.5, 0.7, 0.9];
+        let html = ``;
+
+        pLevels.forEach((pVal) => {
+          html += `<div class="pxi-axis-cell">P=${pVal.toFixed(1)}</div>`;
+          iLevels.forEach((iVal) => {
+            const val = pVal * iVal;
+            let cls = `pxi-low`;
+            if (val >= 0.45) cls = `pxi-crit`;
+            else if (val >= 0.24) cls = `pxi-high`;
+            else if (val >= 0.12) cls = `pxi-med`;
+
+            const key = `${pVal.toFixed(1)}_${iVal.toFixed(1)}`;
+            const cnt = activeCounts[key] || 0;
+            const badge = cnt > 0 ? `<span class="pxi-count">[${cnt} акт.]</span>` : ``;
+            html += `<div class="pxi-cell ${cls}">${val.toFixed(2)}${badge}</div>`;
+          });
+        });
+
+        html += `<div class="pxi-axis-cell">P \\ I</div>`;
+        iLevels.forEach((iVal) => {
+          html += `<div class="pxi-axis-cell">I=${iVal.toFixed(1)}</div>`;
+        });
+        grid.innerHTML = html;
+      }
+
+      // Render Table
+      const tbody = document.getElementById('risk-register-tbody');
+      if (tbody) {
+        tbody.innerHTML = risks.map((r) => {
+          const score = (r.p * r.i).toFixed(2);
+          return `
+            <tr>
+              <td>${r.title}</td>
+              <td class="num">${r.p.toFixed(1)}</td>
+              <td class="num">${r.i.toFixed(1)}</td>
+              <td class="num">${score}</td>
+              <td>
+                <select class="table-select" aria-label="Статус ризику ${r.id}" onchange="changeRiskStatus(${r.id}, this.value)">
+                  <option value="active" ${r.status === 'active' ? 'selected' : ''}>Активний</option>
+                  <option value="mitigated" ${r.status === 'mitigated' ? 'selected' : ''}>Пом'якшено</option>
+                  <option value="closed" ${r.status === 'closed' ? 'selected' : ''}>Закрито</option>
+                  <option value="escalated" ${r.status === 'escalated' ? 'selected' : ''}>Ескальовано</option>
+                </select>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function changeRiskStatus(riskId, newStatus) {
+      const target = appState.risks.find((r) => r.id === riskId);
+      if (!target) return;
+      target.status = newStatus;
+      renderMatrixAndMetrics();
+      persistState();
+    }
+
+    function addCustomRisk() {
+      const titleEl = document.getElementById('new-risk-title');
+      const pEl = document.getElementById('new-risk-p');
+      const iEl = document.getElementById('new-risk-i');
+      const costEl = document.getElementById('new-risk-cost');
+      const msgEl = document.getElementById('new-risk-msg');
+
+      const title = titleEl ? titleEl.value.trim() : ``;
+      if (title.length < 3) {
+        if (msgEl) msgEl.textContent = `Введіть назву інженерного ризику (щонайменше 3 символи).`;
+        return;
+      }
+      if (msgEl) msgEl.textContent = ``;
+
+      const p = Number(pEl ? pEl.value : 0.5) || 0.5;
+      const i = Number(iEl ? iEl.value : 0.5) || 0.5;
+      const cost = Math.max(1, Number(costEl ? costEl.value : 25) || 25);
+      const nextId = appState.risks.reduce((m, r) => Math.max(m, r.id), 0) + 1;
+
+      appState.risks.push({
+        id: nextId,
+        title,
+        p,
+        i,
+        cost,
+        type: `threat`,
+        status: `active`
+      });
+
+      if (titleEl) titleEl.value = ``;
+      renderMatrixAndMetrics();
+      persistState();
+    }
+
+    /* =====================================================================
+       QUIZ RENDERING & SCORING
+       ===================================================================== */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let correctCount = 0;
+      container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+        const chosen = appState.quizAnswers[qIdx];
+        const isAnswered = chosen !== undefined;
+        if (isAnswered && chosen === item.correct) correctCount++;
+
+        const optionsHtml = item.options.map((optText, oIdx) => {
+          let cls = `quiz-opt-btn`;
+          if (isAnswered) {
+            if (oIdx === item.correct) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join('');
+
+        const fbClass = isAnswered ? `quiz-feedback is-visible` : `quiz-feedback`;
+        const fbPrefix = isAnswered
+          ? (chosen === item.correct ? `<strong>Правильно.</strong> ` : `<strong>Потребує уточнення.</strong> `)
+          : ``;
+
+        return `
+          <div class="quiz-item">
+            <h4 style="margin-bottom: var(--space-xs);">${item.q}</h4>
+            <div class="quiz-options">${optionsHtml}</div>
+            <div class="${fbClass}">${fbPrefix}${item.explanation}</div>
+          </div>
+        `;
+      }).join('');
+
+      const scoreEl = document.getElementById('kpi-quiz-score');
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    /* =====================================================================
+       SEMINAR CASE HANDLERS & EXPORT
+       ===================================================================== */
+    function saveCaseState() {
+      appState.seminarCase = {
+        a: document.getElementById('case-resp-a')?.value || ``,
+        b: document.getElementById('case-resp-b')?.value || ``,
+        c: document.getElementById('case-resp-c')?.value || ``,
+        d: document.getElementById('case-resp-d')?.value || ``,
+        notes: document.getElementById('case-notes')?.value || ``
+      };
+      persistState();
+    }
+
+    function evaluateCase() {
+      saveCaseState();
+      const s = appState.seminarCase;
+      const box = document.getElementById('case-feedback-box');
+      const txt = document.getElementById('case-feedback-text');
+      if (!box || !txt) return;
+
+      const checks = [
+        { ok: s.a === `mitigate`, label: `Подія А (LPDDR4): оптимально обрати пом'якшення через мультисорсинг та Contingency Reserve.` },
+        { ok: s.b === `mitigate` || s.b === `transfer`, label: `Подія Б (EMC): оптимально застосувати Shift-Left пре-комплаєнс тестування (пом'якшення) або SLA із лабораторією (передача).` },
+        { ok: s.c === `exploit`, label: `Подія В (IP-ядро): доречно використати можливість (Exploit) для економії часу.` },
+        { ok: s.d === `escalate`, label: `Подія Г (зміна на ASIL-C): виходить за межі повноважень PM — потрібна ескалація та Change Request до спонсора на Management Reserve.` }
+      ];
+
+      const score = checks.filter((c) => c.ok).length;
+      box.style.display = `flex`;
+      box.className = score === 4 ? `notice notice-positive` : `notice notice-warning`;
+
+      txt.innerHTML = `
+        <h4>Оцінка рішення кейсу: ${score} з 4</h4>
+        <ul style="margin-bottom: 0; font-size: 0.9375rem;">
+          ${checks.map((c) => `<li><strong>${c.ok ? '[OK]' : '[Переглянути]'}</strong> ${c.label}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    function exportCaseReport() {
+      saveCaseState();
+      const s = appState.seminarCase;
+      const reportLines = [
+        `ЗВІТ ЗА ІНЖЕНЕРНИМ КЕЙСОМ: ADAS SoC FPGA (ISO 26262 ASIL-B)`,
+        `Тема 2.7. Сфера виконання «Ризики» (PMBOK 8th Edition)`,
+        `--------------------------------------------------------`,
+        `Подія А (Дефіцит LPDDR4): ${s.a || 'Не обрано'}`,
+        `Подія Б (Тест EMC): ${s.b || 'Не обрано'}`,
+        `Подія В (IP-ядро CAN-FD): ${s.c || 'Не обрано'}`,
+        `Подія Г (Зміна стандарту на ASIL-C): ${s.d || 'Не обрано'}`,
+        ``,
+        `Обґрунтування адаптації (Tailoring) та резервів:`,
+        s.notes || `(Нотатки не заповнено)`,
+        ``,
+        `Поточні індикатори проєкту з реєстру:`,
+        `REI = ${document.getElementById('metric-rei')?.textContent || '0'}`,
+        `RCR = ${document.getElementById('metric-rcr')?.textContent || '0%'}`,
+        `RER = ${document.getElementById('metric-rer')?.textContent || '0%'}`
+      ];
+      const content = reportLines.join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'adas_risk_case_report.txt'
+        });
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'adas_risk_case_report.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    /* =====================================================================
+       INLINE TWO-STEP RESET (NO confirm()/alert())
+       ===================================================================== */
+    function handleResetAll(btn) {
+      const msg = document.getElementById('reset-status-msg');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const sp = btn.querySelector('span');
+        if (sp) sp.textContent = 'Підтвердити скидання';
+        if (msg) msg.textContent = 'Натисніть ще раз для очищення прогресу.';
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      const sp = btn.querySelector('span');
+      if (sp) sp.textContent = 'Скинути прогрес';
+      if (msg) msg.textContent = 'Прогрес скинуто.';
+
+      appState = {
+        completedSections: [],
+        reserveCalc: { wpCost: 300, contPct: 15, mgmtPct: 10, policy: `inside` },
+        selectedProcess: `plan`,
+        tailoring: { safety: `med`, stability: `med`, cost: `med`, supply: `high` },
+        selectedDomain: `governance`,
+        risks: JSON.parse(JSON.stringify(INITIAL_RISKS)),
+        quizAnswers: {},
+        seminarCase: { a: ``, b: ``, c: ``, d: ``, notes: `` }
+      };
+
+      applyStateToDOM();
+      persistState();
+    }
+
+    function applyStateToDOM() {
+      // 1. Reserve calc
+      const rc = appState.reserveCalc;
+      if (rc) {
+        const setVal = (id, v) => { const e = document.getElementById(id); if (e) e.value = v; };
+        setVal('wp-cost-slider', rc.wpCost);
+        setVal('wp-cost-num', rc.wpCost);
+        setVal('cont-pct-slider', rc.contPct);
+        setVal('cont-pct-num', rc.contPct);
+        setVal('mgmt-pct-slider', rc.mgmtPct);
+        setVal('mgmt-pct-num', rc.mgmtPct);
+        setVal('baseline-policy', rc.policy);
+      }
+      updateBudgetSim();
+
+      // 2. Process
+      renderProcess(appState.selectedProcess || `plan`);
+
+      // 3. Tailoring
+      const tl = appState.tailoring;
+      if (tl) {
+        const setVal = (id, v) => { const e = document.getElementById(id); if (e) e.value = v; };
+        setVal('tailor-safety', tl.safety);
+        setVal('tailor-stability', tl.stability);
+        setVal('tailor-cost', tl.cost);
+        setVal('tailor-supply', tl.supply);
+      }
+      updateTailoring();
+
+      // 4. Domain
+      renderDomain(appState.selectedDomain || `governance`);
+
+      // 5. Matrix & Quiz
+      renderMatrixAndMetrics();
+      renderQuiz();
+
+      // 6. Seminar Case
+      const sc = appState.seminarCase;
+      if (sc) {
+        const setVal = (id, v) => { const e = document.getElementById(id); if (e) e.value = v || ``; };
+        setVal('case-resp-a', sc.a);
+        setVal('case-resp-b', sc.b);
+        setVal('case-resp-c', sc.c);
+        setVal('case-resp-d', sc.d);
+        setVal('case-notes', sc.notes);
+      }
+
+      // 7. Progress
+      updateProgressUI();
+    }
+
+    /* =====================================================================
+       INIT
+       ===================================================================== */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(appState, saved);
+            if (!Array.isArray(appState.risks) || appState.risks.length === 0) {
+              appState.risks = JSON.parse(JSON.stringify(INITIAL_RISKS));
+            }
+            if (!Array.isArray(appState.completedSections)) {
+              appState.completedSections = [];
+            }
+            if (!appState.quizAnswers || typeof appState.quizAnswers !== 'object') {
+              appState.quizAnswers = {};
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('State restore warning:', err);
+      }
+
+      applyStateToDOM();
+      setupScrollSpy();
+
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
